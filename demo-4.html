@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary SEO -->
+    <title>FREZIVA | Rose Sparkle - Coming Soon</title>
+
+    <meta
+        name="description"
+        content="Discover FREZIVA Rose Sparkle, an elegant coming soon experience with a beautiful pearl-inspired design. Something extraordinary is on its way."
+    >
+
+    <meta name="author" content="FREZIVA">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#260D1B">
+
+    <meta name="keywords" content="FREZIVA, Rose Sparkle, coming soon template, elegant coming soon page, pearl design, premium HTML template">
+
+    <!-- Canonical URL: Replace with the actual page URL -->
+    <link rel="canonical" href="https://example.com/demo-4.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FREZIVA">
+    <meta property="og:title" content="FREZIVA | Rose Sparkle - Coming Soon">
+    <meta
+        property="og:description"
+        content="An elegant pearl-inspired experience is almost ready. Discover something beautiful with FREZIVA Rose Sparkle."
+    >
+    <meta property="og:url" content="https://example.com/demo-4.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://example.com/assets/images/demo-4-preview.jpg">
+    <meta property="og:image:alt" content="FREZIVA Rose Sparkle coming soon design preview">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FREZIVA | Rose Sparkle">
+    <meta
+        name="twitter:description"
+        content="Something beautiful is coming soon. Experience the elegance of FREZIVA Rose Sparkle."
+    >
+    <meta name="twitter:image" content="https://example.com/assets/images/demo-4-preview.jpg">
+    <meta name="twitter:image:alt" content="FREZIVA Rose Sparkle design preview">
+
+    <!-- Theme Color -->
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Prevent Theme Flash -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("freziva-theme");
+
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.dataset.theme = savedTheme;
+                }
+            } catch (error) {
+                console.warn("FREZIVA: Theme preference unavailable.");
+            }
+        })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/demo-4.css">
+</head>
+
+
+<body class="demo-four">
+
+
+<!-- =========================================
+     ROSE PEARL PRELOADER
+========================================== -->
+
+<div class="rose-loader" id="roseLoader" aria-hidden="true">
+
+    <div class="rose-loader__scene">
+
+        <div class="rose-loader__glow"></div>
+
+        <div class="rose-loader__orbit rose-loader__orbit--one"></div>
+        <div class="rose-loader__orbit rose-loader__orbit--two"></div>
+        <div class="rose-loader__orbit rose-loader__orbit--three"></div>
+
+        <div class="rose-loader__pearl">
+            <div class="rose-loader__pearl-shine"></div>
+        </div>
+
+        <span class="rose-loader__spark rose-loader__spark--one"></span>
+        <span class="rose-loader__spark rose-loader__spark--two"></span>
+        <span class="rose-loader__spark rose-loader__spark--three"></span>
+
+    </div>
+
+    <div class="rose-loader__branding">
+        <span class="rose-loader__logo">FREZIVA</span>
+
+        <span
+            class="rose-loader__caption"
+            data-fa="در حال آماده‌سازی تجربه‌ای زیبا"
+            data-en="A BEAUTIFUL EXPERIENCE IS LOADING"
+        >
+            در حال آماده‌سازی تجربه‌ای زیبا
+        </span>
+    </div>
+
+    <div class="rose-loader__progress">
+        <span></span>
+    </div>
+
+</div>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="rose-header">
+        <div class="rose-header__inner">
+
+            <div class="rose-header__language">
+                <button
+                    type="button"
+                    id="languageToggle"
+                    class="rose-language-toggle"
+                    aria-label="Change language"
+                >
+                    <span id="languageLabel">FA</span>
+                </button>
+            </div>
+
+            <a href="#" class="rose-logo" aria-label="FREZIVA Home">
+                FREZIVA
+            </a>
+
+            <div class="rose-header__theme">
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="rose-theme-toggle"
+                    aria-label="Change theme"
+                >
+                    <i id="themeIcon" class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main id="rose-app">
+
+        <!-- =========================================
+             HERO
+        ========================================== -->
+
+        <section class="rose-hero" id="home">
+
+            <div
+                class="rose-hero__particles"
+                aria-hidden="true"
+            ></div>
+
+            <div class="rose-hero__content">
+
+                <div
+                    class="rose-hero__eyebrow"
+                    data-fa="فصل تازه‌ای آغاز می‌شود"
+                    data-en="A NEW CHAPTER BEGINS"
+                >
+                    فصل تازه‌ای آغاز می‌شود
+                </div>
+
+                <h1 class="rose-hero__title">
+
+                    <span
+                        class="rose-hero__title-line"
+                        data-fa="زیبایی در"
+                        data-en="Something Beautiful"
+                    >
+                        زیبایی در
+                    </span>
+
+                    <span
+                        class="rose-hero__title-line"
+                        data-fa="انتظار توست"
+                        data-en="Is Coming"
+                    >
+                        انتظار توست
+                    </span>
+
+                </h1>
+
+                <p
+                    class="rose-hero__description"
+                    data-fa="تجربه‌ای تازه و متفاوت در راه است؛ به‌زودی با شما خواهیم بود."
+                    data-en="An extraordinary experience is almost ready."
+                >
+                    تجربه‌ای تازه و متفاوت در راه است؛ به‌زودی با شما خواهیم بود.
+                </p>
+
+                <a
+                    href="#newsletter"
+                    class="rose-button rose-button--pearl"
+                >
+                    <span
+                        data-fa="مرا باخبر کن"
+                        data-en="NOTIFY ME"
+                    >
+                        مرا باخبر کن
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             COUNTDOWN
+        ========================================== -->
+
+        <section class="rose-section rose-countdown-section" id="countdown">
+
+            <div class="rose-section__intro">
+
+                <h2
+                    class="rose-section__heading"
+                    data-fa="تا شروع ما"
+                    data-en="Until We Launch"
+                >
+                    تا شروع ما
+                </h2>
+
+                <p
+                    class="rose-section__description"
+                    data-fa="لحظه‌ی آغاز یک تجربه تازه نزدیک است."
+                    data-en="The beginning of something beautiful is getting closer."
+                >
+                    لحظه‌ی آغاز یک تجربه تازه نزدیک است.
+                </p>
+
+            </div>
+
+            <div class="rose-countdown">
+
+                <div class="rose-countdown__item countdown-item">
+                    <span class="rose-countdown__number" id="days">00</span>
+                    <span
+                        class="rose-countdown__label"
+                        data-fa="روز"
+                        data-en="DAYS"
+                    >
+                        روز
+                    </span>
+                </div>
+
+                <div class="rose-countdown__item countdown-item">
+                    <span class="rose-countdown__number" id="hours">00</span>
+                    <span
+                        class="rose-countdown__label"
+                        data-fa="ساعت"
+                        data-en="HOURS"
+                    >
+                        ساعت
+                    </span>
+                </div>
+
+                <div class="rose-countdown__item countdown-item">
+                    <span class="rose-countdown__number" id="minutes">00</span>
+                    <span
+                        class="rose-countdown__label"
+                        data-fa="دقیقه"
+                        data-en="MINUTES"
+                    >
+                        دقیقه
+                    </span>
+                </div>
+
+                <div class="rose-countdown__item countdown-item">
+                    <span class="rose-countdown__number" id="seconds">00</span>
+                    <span
+                        class="rose-countdown__label"
+                        data-fa="ثانیه"
+                        data-en="SECONDS"
+                    >
+                        ثانیه
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             ABOUT
+        ========================================== -->
+
+        <section class="rose-section rose-about" id="about">
+
+            <div class="rose-about__ornament">
+                <span></span>
+                <i class="bi bi-stars"></i>
+                <span></span>
+            </div>
+
+            <h2
+                class="rose-section__heading"
+                data-fa="داستانی تازه، به‌زودی"
+                data-en="A New Story, Coming Soon"
+            >
+                داستانی تازه، به‌زودی
+            </h2>
+
+            <p
+                class="rose-section__description"
+                data-fa="ما در حال آماده‌سازی تجربه‌ای خاص هستیم؛ جایی که زیبایی، خلاقیت و جزئیات در کنار هم قرار می‌گیرند."
+                data-en="We are preparing something special, where beauty, creativity and thoughtful details come together."
+            >
+                ما در حال آماده‌سازی تجربه‌ای خاص هستیم؛ جایی که زیبایی، خلاقیت و جزئیات در کنار هم قرار می‌گیرند.
+            </p>
+
+        </section>
+
+
+        <!-- =========================================
+             SOCIAL LINKS
+        ========================================== -->
+
+        <section class="rose-section rose-social-section" id="social">
+
+            <h2
+                class="rose-section__heading rose-section__heading--small"
+                data-fa="با ما همراه باشید"
+                data-en="Stay Connected"
+            >
+                با ما همراه باشید
+            </h2>
+
+            <div class="rose-social">
+
+                <a
+                    href="https://instagram.com/"
+                    class="rose-social__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                >
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a
+                    href="https://facebook.com/"
+                    class="rose-social__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                >
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+                <a
+                    href="https://t.me/"
+                    class="rose-social__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Telegram"
+                >
+                    <i class="bi bi-telegram"></i>
+                </a>
+
+                <a
+                    href="https://linkedin.com/"
+                    class="rose-social__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                >
+                    <i class="bi bi-linkedin"></i>
+                </a>
+
+            </div>
+        </section>
+
+
+        
+<!-- =========================================
+     CONTACT - PEARL FLOATING ORBS
+========================================== -->
+
+<section class="rose-section rose-contact-section" id="contact">
+
+    <div class="rose-section__intro">
+        <h2
+            class="rose-section__heading"
+            data-fa="راه‌های ارتباطی"
+            data-en="Get In Touch"
+        >
+            راه‌های ارتباطی
+        </h2>
+    </div>
+
+    <div class="rose-contact-grid rose-contact-grid--pearls">
+
+        <!-- Email -->
+        <div class="rose-contact-card rose-pearl-contact contact-item">
+
+            <div class="rose-contact-orb rose-contact-orb--email">
+                <div class="rose-contact-orb__shine"></div>
+                <i class="bi bi-envelope"></i>
+            </div>
+
+            <span
+                class="rose-contact-card__label"
+                data-fa="ایمیل"
+                data-en="EMAIL"
+            >ایمیل</span>
+
+            <span class="rose-contact-card__value">
+                hello@example.com
+            </span>
+
+            <button
+                type="button"
+                class="copy-btn rose-copy-btn"
+                data-copy="hello@example.com"
+                aria-label="Copy email"
+            >
+                <i class="bi bi-copy"></i>
+                <span data-fa="کپی" data-en="COPY">کپی</span>
+            </button>
+
+            <span class="copy-feedback" aria-live="polite"></span>
+
+        </div>
+
+        <!-- Phone -->
+        <div class="rose-contact-card rose-pearl-contact contact-item">
+
+            <div class="rose-contact-orb rose-contact-orb--phone">
+                <div class="rose-contact-orb__shine"></div>
+                <i class="bi bi-telephone"></i>
+            </div>
+
+            <span
+                class="rose-contact-card__label"
+                data-fa="تلفن"
+                data-en="PHONE"
+            >تلفن</span>
+
+            <span class="rose-contact-card__value">
+                +98 912 000 0000
+            </span>
+
+            <button
+                type="button"
+                class="copy-btn rose-copy-btn"
+                data-copy="+98 912 000 0000"
+                aria-label="Copy phone"
+            >
+                <i class="bi bi-copy"></i>
+                <span data-fa="کپی" data-en="COPY">کپی</span>
+            </button>
+
+            <span class="copy-feedback" aria-live="polite"></span>
+
+        </div>
+
+        <!-- Location -->
+        <div class="rose-contact-card rose-pearl-contact contact-item">
+
+            <div class="rose-contact-orb rose-contact-orb--location">
+                <div class="rose-contact-orb__shine"></div>
+                <i class="bi bi-geo-alt"></i>
+            </div>
+
+            <span
+                class="rose-contact-card__label"
+                data-fa="موقعیت"
+                data-en="LOCATION"
+            >موقعیت</span>
+
+            <span
+                class="rose-contact-card__value"
+                data-fa="تهران، ایران"
+                data-en="Tehran, Iran"
+            >تهران، ایران</span>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Tehran%2C%20Iran"
+                class="rose-map-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="bi bi-map"></i>
+                <span data-fa="مشاهده نقشه" data-en="VIEW MAP">
+                    مشاهده نقشه
+                </span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     NEWSLETTER - PEARL LETTER
+========================================== -->
+
+<section
+    class="rose-section rose-newsletter-section"
+    id="newsletter"
+>
+
+    <div class="rose-newsletter">
+
+        <!-- Pearl Envelope -->
+        <div class="rose-letter-visual" aria-hidden="true">
+
+            <div class="rose-letter-glow"></div>
+
+            <div class="rose-letter-envelope">
+
+                <div class="rose-letter-back"></div>
+
+                <div class="rose-letter-paper">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="rose-letter-front"></div>
+
+                <div class="rose-letter-seal">
+                    <i class="bi bi-envelope-heart"></i>
+                </div>
+
+            </div>
+
+            <span class="rose-letter-spark rose-letter-spark--one"></span>
+            <span class="rose-letter-spark rose-letter-spark--two"></span>
+            <span class="rose-letter-spark rose-letter-spark--three"></span>
+
+        </div>
+
+        <h2
+            class="rose-section__heading"
+            data-fa="از شروع ما باخبر شو"
+            data-en="Be The First To Know"
+        >
+            از شروع ما باخبر شو
+        </h2>
+
+        <p
+            class="rose-section__description"
+            data-fa="ایمیلت را ثبت کن تا هنگام شروع، به تو اطلاع دهیم."
+            data-en="Subscribe to receive a notification when we launch."
+        >
+            ایمیلت را ثبت کن تا هنگام شروع، به تو اطلاع دهیم.
+        </p>
+
+        <form
+            id="newsletterForm"
+            class="rose-newsletter__form"
+            action="subscribe.php"
+            method="POST"
+            novalidate
+        >
+
+            <input
+                type="email"
+                id="newsletterEmail"
+                name="email"
+                class="rose-newsletter__input"
+                placeholder="ایمیل شما"
+                data-placeholder-fa="ایمیل شما"
+                data-placeholder-en="Your email address"
+                autocomplete="email"
+                required
+            >
+
+            <button
+                type="submit"
+                class="rose-button rose-button--pearl"
+            >
+                <span data-fa="عضویت" data-en="SUBSCRIBE">
+                    عضویت
+                </span>
+            </button>
+
+        </form>
+
+        <div
+            id="formMessage"
+            class="rose-form-message"
+            aria-live="polite"
+        ></div>
+
+    </div>
+
+</section>
+    </main>
+        
+
+
+    
+<!-- =========================================
+     FOOTER - PEARL SIGNATURE
+========================================== -->
+
+<footer class="rose-footer">
+
+    <div class="rose-footer__inner">
+
+        <a href="#home" class="rose-footer__logo">
+            FREZIVA
+        </a>
+
+        <div class="rose-footer__pearl" aria-hidden="true">
+            <span></span>
+        </div>
+
+        <div class="rose-footer__divider" aria-hidden="true">
+            <span></span>
+        </div>
+
+        <p
+            class="rose-footer__copyright"
+            data-fa="تمام حقوق محفوظ است."
+            data-en="All rights reserved."
+        >
+            تمام حقوق محفوظ است.
+        </p>
+
+        <a
+            href="#home"
+            class="rose-footer__top"
+            aria-label="Back to top"
+        >
+            <i class="bi bi-arrow-up"></i>
+        </a>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/typography.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/demo-4.js"></script>
+
+</body>
+</html>

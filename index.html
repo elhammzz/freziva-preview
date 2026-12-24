@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+<title>FREZIVA | Coming Soon</title>
+
+<meta
+    name="description"
+    content="FREZIVA is a premium, modern and customizable Coming Soon HTML template."
+>
+
+<meta name="theme-color" content="#101114">
+
+<!-- Apply saved theme before stylesheets load -->
+<script>
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem("freziva-theme");
+
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            // Keep the default theme if localStorage is unavailable.
+        }
+    })();
+</script>
+
+<meta property="og:type" content="website">
+
+<meta
+    property="og:title"
+    content="FREZIVA | Coming Soon"
+>
+
+<meta
+    property="og:description"
+    content="A premium and modern Coming Soon experience."
+>
+
+<meta
+    name="twitter:card"
+    content="summary"
+>
+
+<meta
+    name="twitter:title"
+    content="FREZIVA | Coming Soon"
+>
+
+<meta
+    name="twitter:description"
+    content="A premium and modern Coming Soon experience."
+>
+
+
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="assets/css/bootstrap.rtl.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/demo-1.css">
+
+</head>
+<body>
+
+    
+    <!-- =========================
+         FREZIVA - LUXURY PRELOADER
+    ========================== -->
+
+    <div class="luxury-loader" id="pageLoader"
+         role="status" aria-live="polite">
+
+        <div class="luxury-loader__inner">
+
+            <!-- Brand -->
+            <div class="luxury-loader__brand">
+                FREZIVA<span>.</span>
+            </div>
+
+            <!-- Golden Emblem -->
+            <div class="luxury-loader__emblem" aria-hidden="true">
+                <span class="luxury-loader__ring"></span>
+                <span class="luxury-loader__ring luxury-loader__ring--inner"></span>
+                <span class="luxury-loader__center"></span>
+            </div>
+
+            <!-- Loading Text -->
+            <p class="luxury-loader__caption">
+                <span
+                    data-fa="در حال آماده‌سازی تجربه شما"
+                    data-en="PREPARING YOUR EXPERIENCE">
+                    در حال آماده‌سازی تجربه شما
+                </span>
+            </p>
+
+            <!-- Progress -->
+            <div class="luxury-loader__progress"
+                 role="progressbar"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0"
+                 id="loaderProgressBar">
+
+                <span id="loaderProgressFill"></span>
+
+            </div>
+
+            <!-- Percentage -->
+            <span class="luxury-loader__percentage"
+                  id="loaderPercentage">0%</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <div class="header-inner">
+
+                <!-- Logo -->
+                <a href="index.html" class="brand" aria-label="FREZIVA Home">
+                    FREZIVA<span>.</span>
+                </a>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+
+                    <!-- Language Switch -->
+                    <button
+                        type="button"
+                        class="header-action language-toggle"
+                        id="languageToggle"
+                        aria-label="Change language"
+                    >
+                    
+                        <span id="languageLabel">EN</span>
+                    </button>
+
+                    <!-- Theme Switch -->
+                    <button
+                        type="button"
+                        class="header-action theme-toggle"
+                        id="themeToggle"
+                        aria-label="Change theme"
+                    >
+                        <i class="bi bi-sun" id="themeIcon"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             HERO / COMING SOON
+        ========================== -->
+
+        <section class="coming-soon-section">
+
+            <div class="container">
+
+                <div class="coming-soon-content">
+
+                    <span
+                        class="section-label"
+                        data-fa="به‌زودی اتفاقی تازه"
+                        data-en="SOMETHING NEW IS COMING"
+                    >
+                        به‌زودی اتفاقی تازه
+                    </span>
+
+                    <h1
+                        data-fa="در تلاشیم تا به‌زودی راه‌اندازی کنیم"
+                        data-en="We Are Working Hard To Launch Soon"
+                    >
+                        در تلاشیم تا به‌زودی راه‌اندازی کنیم
+                    </h1>
+
+                    <p
+                        class="hero-description"
+                        data-fa="به‌زودی با امکاناتی عالی و تجربه‌ای متفاوت در خدمت شما خواهیم بود."
+                        data-en="We will be back soon with amazing features and a completely new experience."
+                    >
+                        به‌زودی با امکاناتی عالی و تجربه‌ای متفاوت
+                        در خدمت شما خواهیم بود.
+                    </p>
+
+
+                    <!-- Countdown -->
+
+                    <div class="countdown" id="countdown">
+
+                        <div class="countdown-item">
+                            <span id="days">00</span>
+                            <small data-fa="روز" data-en="Days">روز</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="hours">00</span>
+                            <small data-fa="ساعت" data-en="Hours">ساعت</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="minutes">00</span>
+                            <small data-fa="دقیقه" data-en="Minutes">دقیقه</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="seconds">00</span>
+                            <small data-fa="ثانیه" data-en="Seconds">ثانیه</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Scroll Link -->
+
+                    <a href="#about" class="scroll-link">
+
+                        <span
+                            data-fa="برای آشنایی بیشتر به پایین بروید"
+                            data-en="Scroll Down To Discover More"
+                        >
+                            برای آشنایی بیشتر به پایین بروید
+                        </span>
+
+                        <i class="bi bi-arrow-down"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT SECTION
+        ========================== -->
+
+        <section class="about-section" id="about">
+
+            <div class="container">
+
+                <span
+                    class="section-label"
+                    data-fa="درباره ما"
+                    data-en="ABOUT US"
+                >
+                    درباره ما
+                </span>
+
+                <h2
+                    data-fa="چند کلمه درباره شرکت ما"
+                    data-en="A Few Words About Our Company"
+                >
+                    چند کلمه درباره شرکت ما
+                </h2>
+
+                <p
+                    data-fa="ما در حال آماده‌سازی تجربه‌ای متفاوت هستیم. به‌زودی با خدمات و امکاناتی تازه در کنار شما خواهیم بود. هدف ما ارائه کیفیت، خلاقیت و تجربه‌ای فراتر از انتظار است."
+                    data-en="We are preparing a unique experience for you. Soon, we will be back with new services and features. Our goal is to deliver quality, creativity, and an experience beyond expectations."
+                >
+                    ما در حال آماده‌سازی تجربه‌ای متفاوت هستیم.
+                    به‌زودی با خدمات و امکاناتی تازه در کنار شما خواهیم بود.
+                    هدف ما ارائه کیفیت، خلاقیت و تجربه‌ای فراتر از انتظار است.
+                </p>
+
+
+                <!-- Social Links -->
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Telegram">
+                        <i class="bi bi-telegram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTACT SECTION
+        ========================== -->
+
+        <section class="contact-section" id="contact">
+
+            <div class="container">
+
+                <span
+                    class="section-label"
+                    data-fa="ارتباط با ما"
+                    data-en="GET IN TOUCH"
+                >
+                    ارتباط با ما
+                </span>
+
+                <h2
+                    data-fa="با ما در ارتباط باشید"
+                    data-en="Contact Us"
+                >
+                    با ما در ارتباط باشید
+                </h2>
+
+
+                <div class="row g-4">
+
+                    <!-- Phone -->
+
+                    <div class="col-md-4">
+
+                        <div class="contact-item">
+
+                            <i class="bi bi-telephone"></i>
+
+                            <h3
+                                data-fa="شماره تماس"
+                                data-en="Phone Number"
+                            >
+                                شماره تماس
+                            </h3>
+                                
+<p class="contact-copy-row" dir="ltr">
+    <a href="tel:+982112345678">
+        +98 21 1234 5678
+    </a>
+
+    <button
+        class="copy-btn"
+        type="button"
+        data-copy="+98 21 1234 5678"
+        aria-label="Copy phone number"
+        title="Copy phone number"
+    >
+        <i class="bi bi-clipboard"></i>
+    </button>
+</p>
+
+<span class="copy-feedback"
+      data-fa="کپی شد!"
+      data-en="Copied!"
+      aria-live="polite">
+</span>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="col-md-4">
+
+                        <div class="contact-item">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <h3
+                                data-fa="ایمیل"
+                                data-en="Email Address"
+                            >
+                                ایمیل
+                            </h3>
+
+                                   
+<p class="contact-copy-row" dir="ltr">
+    <a href="mailto:info@example.com">
+        info@example.com
+    </a>
+
+    <button
+        class="copy-btn"
+        type="button"
+        data-copy="info@example.com"
+        aria-label="Copy email"
+        title="Copy email"
+    >
+        <i class="bi bi-clipboard"></i>
+    </button>
+</p>
+
+<span class="copy-feedback"
+      data-fa="کپی شد!"
+      data-en="Copied!"
+      aria-live="polite">
+</span>
+
+
+                        </div>
+
+                    </div>
+
+          <!-- Address -->
+<div class="col-md-4">
+    <div class="contact-item">
+
+        <i class="bi bi-geo-alt"></i>
+
+        <h3
+            data-fa="آدرس ما"
+            data-en="Our Address"
+        >
+            آدرس ما
+        </h3>
+
+        <div class="contact-copy-row">
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=No.12%2C+Sample+Street%2C+Tehran%2C+Iran"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-fa="تهران، خیابان نمونه، پلاک ۱۲"
+                data-en="No. 12, Sample Street, Tehran, Iran"
+            >
+                تهران، خیابان نمونه، پلاک ۱۲
+            </a>
+
+            <button
+                type="button"
+                class="copy-btn"
+                data-copy-fa="تهران، خیابان نمونه، پلاک ۱۲"
+                data-copy-en="No. 12, Sample Street, Tehran, Iran"
+                data-copy="تهران، خیابان نمونه، پلاک ۱۲"
+                title="کپی"
+                aria-label="کپی آدرس"
+            >
+                <i class="bi bi-clipboard"></i>
+            </button>
+
+            <span class="copy-feedback" aria-live="polite"></span>
+
+        </div>
+
+    </div>
+</div>
+                    
+        </section>
+
+
+        <!-- =========================
+             NEWSLETTER SECTION
+        ========================== -->
+
+        <section class="newsletter-section">
+
+            <div class="container">
+
+                <span
+                    class="section-label"
+                    data-fa="همراه ما باشید"
+                    data-en="STAY UPDATED"
+                >
+                    همراه ما باشید
+                </span>
+
+                <h2
+                    data-fa="از اخبار ما باخبر شوید"
+                    data-en="Stay Informed"
+                >
+                    از اخبار ما باخبر شوید
+                </h2>
+
+                <p
+                    data-fa="ایمیل خود را وارد کنید تا از زمان راه‌اندازی مطلع شوید."
+                    data-en="Subscribe with your email to get notified when we launch."
+                >
+                    ایمیل خود را وارد کنید تا از زمان راه‌اندازی مطلع شوید.
+                </p>
+
+
+                <!-- Newsletter Form -->
+
+                <form class="newsletter-form" id="newsletterForm">
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        name="email"
+                        placeholder="آدرس ایمیل شما"
+                        data-placeholder-fa="آدرس ایمیل شما"
+                        data-placeholder-en="Your email address"
+                        aria-label="Email address"
+                        required
+                    >
+
+                    <button type="submit">
+
+                        <span
+                            data-fa="عضویت"
+                            data-en="Subscribe"
+                        >
+                            عضویت
+                        </span>
+
+                        <i class="bi bi-arrow-left"></i>
+
+                    </button>
+
+                </form>
+
+                <p
+                    class="form-message"
+                    id="formMessage"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p
+                data-fa="© ۲۰۲۶ FREZIVA. تمامی حقوق محفوظ است."
+                data-en="© 2026 FREZIVA. All Rights Reserved."
+            >
+                © ۲۰۲۶ FREZIVA. تمامی حقوق محفوظ است.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/countdown.js"></script>
+<script src="assets/js/typography.js"></script>
+<script src="assets/js/main.js"></script>
+
+<!-- GSAP Animation Library -->
+<script src="assets/js/gsap.min.js"></script>
+
+<!-- FREZIVA Animations -->
+<script src="assets/js/animations.js"></script>
+
+</body>
+
+</html>
