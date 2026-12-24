@@ -1,0 +1,1357 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+    <script>
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem("freziva-theme");
+            const savedLanguage = localStorage.getItem("freziva-language");
+
+            const html = document.documentElement;
+
+            /* THEME */
+            if (savedTheme === "light" || savedTheme === "dark") {
+                html.setAttribute("data-theme", savedTheme);
+            }
+
+            /* LANGUAGE */
+            if (savedLanguage === "fa" || savedLanguage === "en") {
+                html.setAttribute("lang", savedLanguage);
+                html.setAttribute(
+                    "dir",
+                    savedLanguage === "fa" ? "rtl" : "ltr"
+                );
+            }
+
+        } catch (error) {
+            console.warn("FREZIVA initialization error:", error);
+        }
+    })();
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#14251F">
+    <meta name="description" content="FREZIVA Botanical Future - A premium nature-inspired coming soon experience.">
+
+    <title>FREZIVA | Botanical Future</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Demo 05 Styles -->
+    <link rel="stylesheet" href="assets/css/demo-5.css">
+</head>
+
+<body class="demo-five">
+
+
+<!-- =====================================
+     FAIRY GARDEN LOADER
+====================================== -->
+
+<div class="fairy-loader" id="fairyLoader" aria-label="Loading FREZIVA">
+
+    <!-- BACKGROUND ATMOSPHERE -->
+    <div class="fairy-loader-bg"></div>
+    <div class="fairy-loader-mist mist-one"></div>
+    <div class="fairy-loader-mist mist-two"></div>
+
+    <!-- DISTANT GLOW -->
+    <div class="fairy-loader-glow"></div>
+
+    <!-- FLOATING LEAVES -->
+    <div class="fairy-leaves">
+
+        <span class="fairy-leaf leaf-1">✦</span>
+        <span class="fairy-leaf leaf-2">❋</span>
+        <span class="fairy-leaf leaf-3">✧</span>
+        <span class="fairy-leaf leaf-4">❀</span>
+        <span class="fairy-leaf leaf-5">✦</span>
+        <span class="fairy-leaf leaf-6">❋</span>
+        <span class="fairy-leaf leaf-7">✧</span>
+        <span class="fairy-leaf leaf-8">❀</span>
+        <span class="fairy-leaf leaf-9">✦</span>
+        <span class="fairy-leaf leaf-10">❋</span>
+        <span class="fairy-leaf leaf-11">✧</span>
+        <span class="fairy-leaf leaf-12">❀</span>
+
+    </div>
+
+
+<!-- FLYING MAGICAL PETALS -->
+<div class="fairy-flight-petals" aria-hidden="true">
+
+    <span class="flight-petal flight-petal-1"></span>
+    <span class="flight-petal flight-petal-2"></span>
+    <span class="flight-petal flight-petal-3"></span>
+    <span class="flight-petal flight-petal-4"></span>
+    <span class="flight-petal flight-petal-5"></span>
+    <span class="flight-petal flight-petal-6"></span>
+    <span class="flight-petal flight-petal-7"></span>
+    <span class="flight-petal flight-petal-8"></span>
+
+</div>
+
+
+    <!-- FAIRY LIGHTS -->
+    <div class="fairy-fireflies">
+
+        <span class="firefly firefly-1"></span>
+        <span class="firefly firefly-2"></span>
+        <span class="firefly firefly-3"></span>
+        <span class="firefly firefly-4"></span>
+        <span class="firefly firefly-5"></span>
+        <span class="firefly firefly-6"></span>
+        <span class="firefly firefly-7"></span>
+        <span class="firefly firefly-8"></span>
+        <span class="firefly firefly-9"></span>
+        <span class="firefly firefly-10"></span>
+        <span class="firefly firefly-11"></span>
+        <span class="firefly firefly-12"></span>
+
+    </div>
+
+    <!-- GOLDEN PARTICLES -->
+    <div class="fairy-particles">
+
+        <span class="fairy-particle particle-1"></span>
+        <span class="fairy-particle particle-2"></span>
+        <span class="fairy-particle particle-3"></span>
+        <span class="fairy-particle particle-4"></span>
+        <span class="fairy-particle particle-5"></span>
+        <span class="fairy-particle particle-6"></span>
+        <span class="fairy-particle particle-7"></span>
+        <span class="fairy-particle particle-8"></span>
+
+    </div>
+
+    <!-- CENTRAL MAGIC -->
+    <div class="fairy-loader-center">
+
+        <div class="fairy-bloom">
+
+            <div class="bloom-aura"></div>
+
+            <div class="bloom-petals">
+                <span class="bloom-petal petal-1"></span>
+                <span class="bloom-petal petal-2"></span>
+                <span class="bloom-petal petal-3"></span>
+                <span class="bloom-petal petal-4"></span>
+                <span class="bloom-petal petal-5"></span>
+                <span class="bloom-petal petal-6"></span>
+            </div>
+
+            <div class="bloom-core"></div>
+
+        </div>
+
+        <div class="fairy-loader-brand">
+            <span>FREZIVA</span>
+        </div>
+
+        <p class="fairy-loader-caption">
+            A LITTLE MAGIC IS BLOOMING
+        </p>
+
+        <div class="fairy-loader-progress">
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+    
+    <!-- =====================================
+         BACKGROUND ATMOSPHERE
+    ====================================== -->
+
+    <div class="botanical-background" aria-hidden="true">
+        <div class="ambient-glow ambient-glow-one"></div>
+        <div class="ambient-glow ambient-glow-two"></div>
+        <div class="ambient-glow ambient-glow-three"></div>
+        <div class="background-grain"></div>
+    </div>
+
+    <!-- =====================================
+         BOTANICAL SVG DEFINITIONS
+    ====================================== -->
+
+    <svg class="botanical-definitions"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+        <defs>
+
+            <linearGradient id="blossomPetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFDF8"/>
+                <stop offset="55%" stop-color="#F8DDE1"/>
+                <stop offset="100%" stop-color="#DFAAB8"/>
+            </linearGradient>
+
+            <linearGradient id="pinkPetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF0F1"/>
+                <stop offset="55%" stop-color="#F4B9C7"/>
+                <stop offset="100%" stop-color="#CE829B"/>
+            </linearGradient>
+
+            <linearGradient id="wildPetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#E8E8D8"/>
+            </linearGradient>
+
+            <radialGradient id="flowerCenter">
+                <stop offset="0%" stop-color="#FFF5B4"/>
+                <stop offset="65%" stop-color="#E8BD62"/>
+                <stop offset="100%" stop-color="#B77A36"/>
+            </radialGradient>
+
+            <!-- Main Blossom -->
+
+            <symbol id="flower-blossom" viewBox="0 0 120 120">
+
+                <g transform="translate(60 60)">
+
+                    <g fill="url(#blossomPetal)"
+                       stroke="#D9A6B3"
+                       stroke-opacity=".35"
+                       stroke-width=".8">
+
+                        <path d="M0 -7 C-17 -21 -23 -43 -13 -53 C-4 -62 10 -51 12 -36 C14 -23 8 -13 0 -7Z"/>
+                        <path d="M0 -7 C-17 -21 -23 -43 -13 -53 C-4 -62 10 -51 12 -36 C14 -23 8 -13 0 -7Z" transform="rotate(72)"/>
+                        <path d="M0 -7 C-17 -21 -23 -43 -13 -53 C-4 -62 10 -51 12 -36 C14 -23 8 -13 0 -7Z" transform="rotate(144)"/>
+                        <path d="M0 -7 C-17 -21 -23 -43 -13 -53 C-4 -62 10 -51 12 -36 C14 -23 8 -13 0 -7Z" transform="rotate(216)"/>
+                        <path d="M0 -7 C-17 -21 -23 -43 -13 -53 C-4 -62 10 -51 12 -36 C14 -23 8 -13 0 -7Z" transform="rotate(288)"/>
+
+                    </g>
+
+                    <g fill="none"
+                       stroke="#FFFFFF"
+                       stroke-opacity=".65"
+                       stroke-width="1.2">
+
+                        <path d="M0 -12 Q-7 -28 -8 -43"/>
+                        <path d="M10 -4 Q25 -16 34 -29"/>
+                        <path d="M7 10 Q23 22 30 36"/>
+                        <path d="M-8 10 Q-25 22 -32 34"/>
+                        <path d="M-11 -4 Q-27 -15 -35 -27"/>
+
+                    </g>
+
+                    <circle r="12" fill="url(#flowerCenter)"/>
+                    <circle r="5" fill="#FFF0B0" opacity=".8"/>
+
+                    <g fill="#A8753D" opacity=".65">
+                        <circle cx="-5" cy="-3" r="1.2"/>
+                        <circle cx="5" cy="-4" r="1"/>
+                        <circle cx="3" cy="5" r="1.3"/>
+                        <circle cx="-4" cy="5" r="1"/>
+                        <circle cx="0" cy="-7" r=".9"/>
+                    </g>
+
+                </g>
+
+            </symbol>
+
+            <!-- Pink Blossom -->
+
+            <symbol id="flower-pink" viewBox="0 0 120 120">
+
+                <g transform="translate(60 60)">
+
+                    <g fill="#D98FA7" opacity=".55">
+
+                        <path d="M0 -8 C-22 -22 -24 -45 -12 -53 C-1 -60 12 -46 12 -31 C12 -18 7 -11 0 -8Z"/>
+                        <path d="M0 -8 C-22 -22 -24 -45 -12 -53 C-1 -60 12 -46 12 -31 C12 -18 7 -11 0 -8Z" transform="rotate(72)"/>
+                        <path d="M0 -8 C-22 -22 -24 -45 -12 -53 C-1 -60 12 -46 12 -31 C12 -18 7 -11 0 -8Z" transform="rotate(144)"/>
+                        <path d="M0 -8 C-22 -22 -24 -45 -12 -53 C-1 -60 12 -46 12 -31 C12 -18 7 -11 0 -8Z" transform="rotate(216)"/>
+                        <path d="M0 -8 C-22 -22 -24 -45 -12 -53 C-1 -60 12 -46 12 -31 C12 -18 7 -11 0 -8Z" transform="rotate(288)"/>
+
+                    </g>
+
+                    <g fill="url(#pinkPetal)"
+                       stroke="#C77D98"
+                       stroke-opacity=".4"
+                       stroke-width=".7">
+
+                        <path d="M0 -5 C-15 -18 -19 -38 -9 -46 C1 -54 13 -39 12 -25 C11 -15 6 -8 0 -5Z"/>
+                        <path d="M0 -5 C-15 -18 -19 -38 -9 -46 C1 -54 13 -39 12 -25 C11 -15 6 -8 0 -5Z" transform="rotate(72)"/>
+                        <path d="M0 -5 C-15 -18 -19 -38 -9 -46 C1 -54 13 -39 12 -25 C11 -15 6 -8 0 -5Z" transform="rotate(144)"/>
+                        <path d="M0 -5 C-15 -18 -19 -38 -9 -46 C1 -54 13 -39 12 -25 C11 -15 6 -8 0 -5Z" transform="rotate(216)"/>
+                        <path d="M0 -5 C-15 -18 -19 -38 -9 -46 C1 -54 13 -39 12 -25 C11 -15 6 -8 0 -5Z" transform="rotate(288)"/>
+
+                    </g>
+
+                    <circle r="10" fill="url(#flowerCenter)"/>
+                    <circle r="4" fill="#FFF2C2"/>
+
+                </g>
+
+            </symbol>
+
+            <!-- Wildflower -->
+
+            <symbol id="flower-wild" viewBox="0 0 120 120">
+
+                <g transform="translate(60 60)"
+                   fill="url(#wildPetal)"
+                   stroke="#D6D5C4"
+                   stroke-width=".65">
+
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(36)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(72)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(108)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(144)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(180)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(216)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(252)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(288)"/>
+                    <path d="M0 -9 C-8 -19 -11 -39 -4 -49 C1 -57 8 -46 8 -33 C8 -20 5 -13 0 -9Z" transform="rotate(324)"/>
+
+                </g>
+
+                <circle cx="60" cy="60" r="11" fill="url(#flowerCenter)"/>
+                <circle cx="60" cy="60" r="4" fill="#FFF0B0"/>
+
+            </symbol>
+
+        </defs>
+
+    </svg>
+
+    <!-- =====================================
+         BOTANICAL RAIN
+    ====================================== -->
+
+    <div class="botanical-rain" id="botanicalRain" aria-hidden="true">
+
+        <!-- Main Flowers -->
+
+        <span class="rain-flower blossom blossom-one">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-two">
+            <svg viewBox="0 0 120 120"><use href="#flower-pink"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-three">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-four">
+            <svg viewBox="0 0 120 120"><use href="#flower-pink"/></svg>
+        </span>
+
+        <!-- Additional Flowers -->
+
+        <span class="rain-flower blossom blossom-five">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-four">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-six">
+            <svg viewBox="0 0 120 120"><use href="#flower-pink"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-five">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-seven">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-six">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-eight">
+            <svg viewBox="0 0 120 120"><use href="#flower-pink"/></svg>
+        </span>
+
+        <span class="rain-flower blossom blossom-nine">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-seven">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <!-- Original Wildflowers -->
+
+        <span class="rain-flower wildflower wildflower-one">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-two">
+            <svg viewBox="0 0 120 120"><use href="#flower-wild"/></svg>
+        </span>
+
+        <span class="rain-flower wildflower wildflower-three">
+            <svg viewBox="0 0 120 120"><use href="#flower-blossom"/></svg>
+        </span>
+
+        <!-- Additional Leaves -->
+
+        <span class="rain-leaf leaf-nine"></span>
+        <span class="rain-leaf leaf-ten"></span>
+        <span class="rain-leaf leaf-eleven"></span>
+        <span class="rain-leaf leaf-twelve"></span>
+        <span class="rain-leaf leaf-thirteen"></span>
+        <span class="rain-leaf leaf-fourteen"></span>
+        <span class="rain-leaf leaf-fifteen"></span>
+        <span class="rain-leaf leaf-sixteen"></span>
+
+        <!-- Additional Petals -->
+
+        <span class="rain-petal petal-nine"></span>
+        <span class="rain-petal petal-ten"></span>
+        <span class="rain-petal petal-eleven"></span>
+        <span class="rain-petal petal-twelve"></span>
+        <span class="rain-petal petal-thirteen"></span>
+        <span class="rain-petal petal-fourteen"></span>
+        <span class="rain-petal petal-fifteen"></span>
+        <span class="rain-petal petal-sixteen"></span>
+        <span class="rain-petal petal-seventeen"></span>
+        <span class="rain-petal petal-eighteen"></span>
+        <span class="rain-petal petal-nineteen"></span>
+        <span class="rain-petal petal-twenty"></span>
+
+    </div>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="botanical-header">
+
+        <div class="header-brand">
+            <a href="#home" class="brand-logo">
+                <span class="brand-symbol">
+                    <i class="bi bi-flower1"></i>
+                </span>
+
+                <span class="brand-name">FREZIVA</span>
+            </a>
+        </div>
+
+        <div class="header-controls">
+
+            <!-- Language Toggle -->
+            <button
+                type="button"
+                id="languageToggle"
+                class="language-control"
+                aria-label="Change language">
+
+                <span class="language-current" id="languageLabel">EN</span>
+                <i class="bi bi-globe2"></i>
+
+            </button>
+
+            <!-- Theme Toggle -->
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-control"
+                aria-label="Change theme">
+
+                <span class="theme-icon-wrap">
+                    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+       
+<!-- =====================================
+     HERO SECTION
+====================================== -->
+
+<section class="botanical-hero" id="home">
+
+    <div class="hero-layout">
+
+        <!-- Hero Content -->
+
+        <div class="hero-content">
+
+            <div class="hero-eyebrow glass-pill reveal-item">
+
+                <span class="eyebrow-dot"></span>
+
+                <span
+                    data-fa="طبیعت، در تعریفی تازه"
+                    data-en="NATURE, REDEFINED">
+                    NATURE, REDEFINED
+                </span>
+
+            </div>
+
+            <h1 class="hero-title reveal-item">
+
+                <span
+                    class="title-line"
+                    data-fa="زیبایی"
+                    data-en="BEAUTY">
+                    BEAUTY
+                </span>
+
+                <span
+                    class="title-line title-accent"
+                    data-fa="در حال شکفتن است"
+                    data-en="IS BLOOMING">
+                    IS BLOOMING
+                </span>
+
+            </h1>
+
+            <p
+                class="hero-description reveal-item"
+                data-fa="جهانی تازه از زیبایی، خلاقیت و الهام در راه است. ما در حال آماده‌سازی تجربه‌ای متفاوت هستیم. به‌زودی شکوفا می‌شویم."
+                data-en="A new world of beauty, creativity and inspiration is on its way. We are preparing something extraordinary. A new experience is about to bloom.">
+
+                A new world of beauty, creativity and inspiration is on its way.
+                We are preparing something extraordinary.
+                A new experience is about to bloom.
+
+            </p>
+
+            <div class="hero-actions reveal-item">
+
+                <a href="#newsletter" class="primary-button">
+
+                    <span
+                        data-fa="در جریان باش"
+                        data-en="STAY CONNECTED">
+                        STAY CONNECTED
+                    </span>
+
+                    <i class="bi bi-arrow-up-left"></i>
+
+                </a>
+
+                <a href="#about" class="secondary-button">
+
+                    <span
+                        data-fa="بیشتر بدانید"
+                        data-en="DISCOVER MORE">
+                        DISCOVER MORE
+                    </span>
+
+                    <i class="bi bi-arrow-down"></i>
+
+                </a>
+
+            </div>
+
+            <div class="hero-bottom-note reveal-item">
+
+                <span class="note-line"></span>
+
+                <span
+                    data-fa="چیزی زیبا در حال شکل‌گیری است"
+                    data-en="SOMETHING BEAUTIFUL IS GROWING">
+                    SOMETHING BEAUTIFUL IS GROWING
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Botanical Atmosphere -->
+
+        <div
+            class="hero-visual botanical-visual"
+            id="heroVisual"
+            aria-hidden="true">
+
+            <div class="visual-halo visual-halo-one"></div>
+            <div class="visual-halo visual-halo-two"></div>
+
+            <div class="visual-bloom visual-bloom-one">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="visual-bloom visual-bloom-two">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="visual-branch">
+
+                <span class="branch-leaf branch-leaf-one"></span>
+                <span class="branch-leaf branch-leaf-two"></span>
+                <span class="branch-leaf branch-leaf-three"></span>
+                <span class="branch-leaf branch-leaf-four"></span>
+
+            </div>
+
+            <div class="visual-caption">
+                <span>BOTANICAL / 05</span>
+                <span>GROW WITH NATURE</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Hero Scroll Indicator -->
+
+    <div class="hero-scroll">
+
+        <span
+            data-fa="برای کشف بیشتر اسکرول کنید"
+            data-en="SCROLL TO EXPLORE">
+            SCROLL TO EXPLORE
+        </span>
+
+        <span class="scroll-indicator">
+            <span></span>
+        </span>
+
+    </div>
+
+</section>
+
+
+
+       
+<!-- =====================================
+     BOTANICAL EDITORIAL COUNTDOWN
+====================================== -->
+
+<section class="countdown-section section-container" id="countdown">
+
+    <div class="section-heading reveal-item">
+
+        <span class="section-eyebrow"
+            data-fa="لحظه شکوفایی"
+            data-en="THE MOMENT OF BLOOM">
+            THE MOMENT OF BLOOM
+        </span>
+
+        <h2
+            data-fa="تا شروع یک تجربه تازه"
+            data-en="UNTIL SOMETHING NEW BLOOMS">
+            UNTIL SOMETHING NEW BLOOMS
+        </h2>
+
+        <p
+            data-fa="شمارش معکوس برای آغاز ما شروع شده است."
+            data-en="The countdown to our new beginning has started.">
+            The countdown to our new beginning has started.
+        </p>
+
+    </div>
+
+    <div class="countdown-editorial reveal-item">
+
+        <!-- MAIN COUNTDOWN: DAYS -->
+
+        <div class="countdown-featured">
+
+            <span class="countdown-index">01 / TIME</span>
+
+            <div class="countdown-unit countdown-unit-days">
+
+                <span class="countdown-number" id="days">00</span>
+
+                <span class="countdown-label"
+                    data-fa="روز"
+                    data-en="DAYS">
+                    DAYS
+                </span>
+
+            </div>
+
+            <span class="countdown-featured-note"
+                data-fa="زمان باقی‌مانده تا شکوفایی"
+                data-en="TIME LEFT UNTIL BLOOM">
+                TIME LEFT UNTIL BLOOM
+            </span>
+
+            <!-- LIVING BOTANICAL BRANCH -->
+<svg class="countdown-living-branch"
+     viewBox="0 0 300 360"
+     fill="none"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+
+    <path class="branch-stem"
+          d="M35 330 C95 270 75 210 145 160 C195 125 185 75 255 25"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <path class="branch-vein"
+          d="M105 235 C65 225 43 195 48 165 C82 171 107 195 105 235Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M139 175 C111 145 112 112 132 91 C158 115 162 146 139 175Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M184 119 C181 81 202 55 231 49 C237 83 218 111 184 119Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M82 282 C51 272 30 246 34 220 C65 226 85 250 82 282Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M210 78 C220 44 249 29 276 38 C267 69 241 85 210 78Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M145 160 C165 133 194 126 215 140 C197 165 170 174 145 160Z"
+          fill="currentColor"/>
+
+    <path class="branch-vein"
+          d="M105 235 C123 204 151 192 174 204 C159 231 131 243 105 235Z"
+          fill="currentColor"/>
+
+</svg>
+
+        </div>
+
+        <!-- SECONDARY COUNTDOWN UNITS -->
+
+        <div class="countdown-secondary">
+
+            <div class="countdown-unit countdown-unit-small">
+
+                <span class="countdown-index">02</span>
+
+                <span class="countdown-number" id="hours">00</span>
+
+                <span class="countdown-label"
+                    data-fa="ساعت"
+                    data-en="HOURS">
+                    HOURS
+                </span>
+
+            </div>
+
+            <div class="countdown-unit countdown-unit-small">
+
+                <span class="countdown-index">03</span>
+
+                <span class="countdown-number" id="minutes">00</span>
+
+                <span class="countdown-label"
+                    data-fa="دقیقه"
+                    data-en="MINUTES">
+                    MINUTES
+                </span>
+
+            </div>
+
+            <div class="countdown-unit countdown-unit-small">
+
+                <span class="countdown-index">04</span>
+
+                <span class="countdown-number" id="seconds">00</span>
+
+                <span class="countdown-label"
+                    data-fa="ثانیه"
+                    data-en="SECONDS">
+                    SECONDS
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- BOTANICAL DECORATION -->
+
+        <div class="countdown-botanical-mark" aria-hidden="true">
+            <i class="bi bi-flower1"></i>
+        </div>
+
+    </div>
+
+    <div class="countdown-footer">
+
+        <span class="countdown-leaf">
+            <i class="bi bi-flower3"></i>
+        </span>
+
+        <span
+            data-fa="هر لحظه، یک قدم نزدیک‌تر به شکوفایی"
+            data-en="EVERY MOMENT BRINGS US CLOSER TO BLOOM">
+            EVERY MOMENT BRINGS US CLOSER TO BLOOM
+        </span>
+
+    </div>
+
+</section>
+
+        <!-- =====================================
+     ABOUT SECTION - IMMERSIVE NATURE
+====================================== -->
+
+<section class="about-section" id="about">
+
+    <div class="about-immersive">
+
+        <!-- BOTANICAL VISUAL -->
+
+        <div class="about-scene reveal-item">
+
+            <div class="about-scene-image">
+
+                <img
+                    src="assets/images/about-botanical.png"
+                    alt="Botanical composition with delicate foliage">
+
+            </div>
+
+            <div class="about-scene-overlay"></div>
+
+            <div class="about-scene-decoration" aria-hidden="true">
+
+                <span class="about-scene-line"></span>
+
+                <span class="about-scene-symbol">
+                    <i class="bi bi-flower3"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ABOUT CONTENT -->
+
+        <div class="about-content reveal-item">
+
+            <span class="section-eyebrow"
+                data-fa="داستان ما"
+                data-en="OUR STORY">
+
+                OUR STORY
+
+            </span>
+
+            <h2
+                data-fa="الهام گرفته از طبیعت، ساخته شده برای آینده"
+                data-en="INSPIRED BY NATURE, CREATED FOR THE FUTURE">
+
+                INSPIRED BY NATURE, CREATED FOR THE FUTURE
+
+            </h2>
+
+            <p
+                data-fa="ما باور داریم که زیبایی واقعی از هماهنگی شکل می‌گیرد. از ظرافت یک گل تا پیچیدگی ساختار طبیعت، هر جزئیات می‌تواند الهام‌بخش یک شروع تازه باشد."
+                data-en="We believe true beauty comes from harmony. From the elegance of a flower to the complexity of nature, every detail can inspire a new beginning.">
+
+                We believe true beauty comes from harmony.
+                From the elegance of a flower to the complexity of nature,
+                every detail can inspire a new beginning.
+
+            </p>
+
+            <p
+                data-fa="ما در حال خلق فضایی هستیم که در آن خلاقیت، فناوری و طبیعت در کنار یکدیگر قرار می‌گیرند."
+                data-en="We are creating a space where creativity, technology and nature come together.">
+
+                We are creating a space where creativity,
+                technology and nature come together.
+
+            </p>
+
+            <a href="#contact" class="text-link">
+
+                <span
+                    data-fa="با ما در ارتباط باشید"
+                    data-en="GET IN TOUCH">
+
+                    GET IN TOUCH
+
+                </span>
+
+                <i class="bi bi-arrow-up-left"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SOCIAL SECTION - ENCHANTED GARDEN
+====================================== -->
+
+<section class="social-section section-container" id="social">
+
+    <div class="social-magic reveal-item">
+
+        <!-- ATMOSPHERE -->
+
+        <div class="social-magic-glow"></div>
+
+        <div class="social-decoration social-flower-one">
+            <i class="bi bi-flower1"></i>
+        </div>
+
+        <div class="social-decoration social-flower-two">
+            <i class="bi bi-flower2"></i>
+        </div>
+
+        <div class="social-decoration social-leaf-one">
+            <i class="bi bi-leaf"></i>
+        </div>
+
+        <!-- FIREFLIES -->
+
+        <span class="social-firefly firefly-one"></span>
+        <span class="social-firefly firefly-two"></span>
+        <span class="social-firefly firefly-three"></span>
+        <span class="social-firefly firefly-four"></span>
+        <span class="social-firefly firefly-five"></span>
+        <span class="social-firefly firefly-six"></span>
+        <span class="social-firefly firefly-seven"></span>
+        <span class="social-firefly firefly-eight"></span>
+
+        <!-- HEADING -->
+
+        <div class="social-magic-heading">
+
+            <span class="section-eyebrow"
+                data-fa="در باغ جادویی ما"
+                data-en="INSIDE OUR ENCHANTED GARDEN">
+                INSIDE OUR ENCHANTED GARDEN
+            </span>
+
+            <h2
+                data-fa="جادوی طبیعت را دنبال کنید"
+                data-en="FOLLOW THE MAGIC OF NATURE">
+                FOLLOW THE MAGIC OF NATURE
+            </h2>
+
+            <p
+                data-fa="به دنیای کوچک ما سر بزنید؛ جایی برای الهام، زیبایی و لحظه‌های تازه."
+                data-en="Step into our little world of inspiration, beauty and unexpected moments.">
+                Step into our little world of inspiration, beauty and unexpected moments.
+            </p>
+
+        </div>
+
+        <!-- FLOATING SOCIAL ORBS -->
+
+        <div class="social-magic-orbs">
+
+            <a href="#" class="social-orb social-orb-instagram"
+                aria-label="Instagram">
+
+                <span class="social-orb-glow"></span>
+
+                <i class="bi bi-instagram"></i>
+
+                <span class="social-orb-name">Instagram</span>
+
+            </a>
+
+            <a href="#" class="social-orb social-orb-telegram"
+                aria-label="Telegram">
+
+                <span class="social-orb-glow"></span>
+
+                <i class="bi bi-telegram"></i>
+
+                <span class="social-orb-name">Telegram</span>
+
+            </a>
+
+            <a href="#" class="social-orb social-orb-pinterest"
+                aria-label="Pinterest">
+
+                <span class="social-orb-glow"></span>
+
+                <i class="bi bi-pinterest"></i>
+
+                <span class="social-orb-name">Pinterest</span>
+
+            </a>
+
+            <a href="#" class="social-orb social-orb-linkedin"
+                aria-label="LinkedIn">
+
+                <span class="social-orb-glow"></span>
+
+                <i class="bi bi-linkedin"></i>
+
+                <span class="social-orb-name">LinkedIn</span>
+
+            </a>
+
+        </div>
+
+        <!-- BOTTOM DECORATION -->
+
+        <div class="social-magic-footer">
+
+            <span data-fa="کمی جادو، کمی طبیعت، کمی الهام"
+                data-en="A LITTLE MAGIC. A LITTLE NATURE. A LOT OF INSPIRATION.">
+                A LITTLE MAGIC. A LITTLE NATURE. A LOT OF INSPIRATION.
+            </span>
+
+            <i class="bi bi-stars"></i>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<!-- =====================================
+     CONTACT SECTION - BOTANICAL EDITORIAL
+====================================== -->
+
+<section class="contact-section section-container" id="contact">
+
+    <div class="contact-layout">
+
+        <!-- CONTACT INTRO -->
+
+        <div class="contact-intro reveal-item">
+
+            <span class="section-eyebrow"
+                data-fa="در ارتباط بمانیم"
+                data-en="STAY CONNECTED">
+                STAY CONNECTED
+            </span>
+
+            <h2
+                data-fa="هر شروع زیبایی، با یک ارتباط آغاز می‌شود."
+                data-en="EVERY BEAUTIFUL BEGINNING STARTS WITH A CONNECTION.">
+                EVERY BEAUTIFUL BEGINNING STARTS WITH A CONNECTION.
+            </h2>
+
+            <p
+                data-fa="ما همیشه برای شنیدن ایده‌ها، پیشنهادها و پیام‌های شما آماده‌ایم. از یکی از راه‌های زیر با ما در ارتباط باشید."
+                data-en="We are always open to your ideas, suggestions and messages. Choose one of the ways below to reach us.">
+                We are always open to your ideas, suggestions and messages.
+                Choose one of the ways below to reach us.
+            </p>
+
+            <div class="contact-botanical-mark" aria-hidden="true">
+                <i class="bi bi-flower1"></i>
+                <span></span>
+                <i class="bi bi-flower3"></i>
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT DETAILS -->
+
+        <div class="contact-details reveal-item">
+
+            <!-- EMAIL -->
+
+            <div class="contact-item">
+
+                <div class="contact-item-icon">
+                    <i class="bi bi-envelope"></i>
+                </div>
+
+                <div class="contact-item-content">
+
+                    <span class="contact-label"
+                        data-fa="ایمیل"
+                        data-en="EMAIL">
+                        EMAIL
+                    </span>
+
+                    <a href="mailto:hello@example.com"
+                        class="contact-value">
+                        hello@example.com
+                    </a>
+
+                </div>
+
+                <button type="button"
+                    class="copy-btn contact-copy"
+                    data-copy="hello@example.com"
+                    aria-label="Copy email">
+
+                    <i class="bi bi-copy"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="contact-item">
+
+                <div class="contact-item-icon">
+                    <i class="bi bi-telephone"></i>
+                </div>
+
+                <div class="contact-item-content">
+
+                    <span class="contact-label"
+                        data-fa="تلفن"
+                        data-en="PHONE">
+                        PHONE
+                    </span>
+
+                    <a href="tel:+1234567890"
+                        class="contact-value">
+                        +1 234 567 890
+                    </a>
+
+                </div>
+
+                <button type="button"
+                    class="copy-btn contact-copy"
+                    data-copy="+1234567890"
+                    aria-label="Copy phone">
+
+                    <i class="bi bi-copy"></i>
+
+                </button>
+
+            </div>
+
+                   <!-- LOCATION -->
+
+<div class="contact-item">
+
+    <div class="contact-item-icon">
+        <i class="bi bi-geo-alt"></i>
+    </div>
+
+    <div class="contact-item-content">
+
+        <span class="contact-label"
+            data-fa="موقعیت"
+            data-en="LOCATION">
+            LOCATION
+        </span>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Valiasr+Street%2C+Tehran%2C+Iran"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-value">
+
+            خیابان ولیعصر، تهران، ایران
+
+        </a>
+
+    </div>
+
+    <button type="button"
+        class="copy-btn contact-copy"
+        data-copy="خیابان ولیعصر، تهران، ایران"
+        aria-label="Copy location">
+
+        <i class="bi bi-copy"></i>
+
+    </button>
+
+</div>
+            
+</section>
+
+        <!-- =====================================
+             NEWSLETTER SECTION
+        ====================================== -->
+
+        <section class="newsletter-section section-container" id="newsletter">
+
+            <div class="newsletter-panel glass-card reveal-item">
+
+                <div class="newsletter-decoration">
+
+                    <div class="newsletter-flower">
+                        <i class="bi bi-flower3"></i>
+                    </div>
+
+                    <span class="newsletter-petal newsletter-petal-one"></span>
+                    <span class="newsletter-petal newsletter-petal-two"></span>
+                    <span class="newsletter-petal newsletter-petal-three"></span>
+
+                </div>
+
+                <div class="newsletter-content">
+
+                    <span class="section-eyebrow"
+                        data-fa="یک شروع تازه"
+                        data-en="A FRESH BEGINNING">
+                        A FRESH BEGINNING
+                    </span>
+
+                    <h2
+                        data-fa="اولین شکوفه‌ها را از دست ندهید"
+                        data-en="DON'T MISS THE FIRST BLOOM">
+                        DON'T MISS THE FIRST BLOOM
+                    </h2>
+
+                    <p
+                        data-fa="ایمیل خود را ثبت کنید تا از زمان شروع و تازه‌ترین اخبار ما مطلع شوید."
+                        data-en="Subscribe with your email to receive launch updates and our latest news.">
+                        Subscribe with your email to receive launch updates and our latest news.
+                    </p>
+
+                    <form
+                        id="newsletterForm"
+                        class="newsletter-form"
+                        action="subscribe.php"
+                        method="POST">
+
+                        <div class="newsletter-input-wrap">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="newsletterEmail"
+                                name="email"
+                                placeholder="Your email address"
+                                data-fa-placeholder="آدرس ایمیل شما"
+                                data-en-placeholder="Your email address"
+                                autocomplete="email"
+                                required>
+
+                            <button type="submit" class="newsletter-submit">
+
+                                <span
+                                    data-fa="عضویت"
+                                    data-en="SUBSCRIBE">
+                                    SUBSCRIBE
+                                </span>
+
+                                <i class="bi bi-arrow-up-left"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="formMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </form>
+
+                    <span class="newsletter-note"
+                        data-fa="ایمیل شما نزد ما محفوظ خواهد بود."
+                        data-en="Your email will remain private.">
+                        Your email will remain private.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="botanical-footer">
+
+        <div class="footer-top">
+
+            <a href="#home" class="footer-brand">
+
+                <i class="bi bi-flower1"></i>
+                <span>FREZIVA</span>
+
+            </a>
+
+            <p
+                data-fa="زیبایی در جزئیات طبیعت نهفته است."
+                data-en="BEAUTY LIVES IN THE DETAILS OF NATURE.">
+                BEAUTY LIVES IN THE DETAILS OF NATURE.
+            </p>
+
+            <a href="#home" class="back-to-top" aria-label="Back to top">
+                <i class="bi bi-arrow-up"></i>
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="currentYear">2026</span> FREZIVA.
+                <span
+                    data-fa="تمام حقوق محفوظ است."
+                    data-en="ALL RIGHTS RESERVED.">
+                    ALL RIGHTS RESERVED.
+                </span>
+            </span>
+
+            <span class="footer-signature">
+                MADE WITH NATURE IN MIND
+                <i class="bi bi-flower2"></i>
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/typography.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/countdown.js"></script>
+
+    <!-- Demo 05 -->
+    <script src="assets/js/demo-5.js"></script>
+
+</body>
+</html>

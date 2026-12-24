@@ -1,0 +1,2443 @@
+
+/* =========================================================
+   FREZIVA - DEMO 03
+   ARCTIC METALLIC EXPERIENCE
+   MIRROR CHROME VISUAL SYSTEM
+   Version 2.0
+========================================================= */
+
+
+/* =========================================================
+   01. COLOR SYSTEM
+========================================================= */
+
+.demo-three {
+    --metal-bg: #07151C;
+    --metal-bg-soft: #0B2028;
+    --metal-bg-deep: #061118;
+
+    --metal-surface: #17262D;
+    --metal-surface-light: #263940;
+
+    --metal-cyan: #00D6C9;
+    --metal-cyan-soft: #75F3E7;
+    --metal-mint: #B9F7F0;
+
+    --metal-text: #E8F5F4;
+    --metal-muted: #91A8AC;
+
+    --metal-border: rgba(117, 243, 231, 0.16);
+
+    --metal-glow:
+        0 0 25px rgba(0, 214, 201, 0.15);
+
+    --metal-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.38);
+
+    --chrome-edge:
+        rgba(255, 255, 255, 0.75);
+
+    background-color: var(--metal-bg);
+    color: var(--metal-text);
+
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background-image:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(0, 214, 201, 0.075),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(0, 110, 125, 0.09),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            var(--metal-bg),
+            var(--metal-bg-soft)
+        );
+
+    transition:
+        background-color 0.5s ease,
+        color 0.5s ease;
+}
+
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .demo-three {
+    --metal-bg: #E8F2F1;
+    --metal-bg-soft: #DCEBE9;
+    --metal-bg-deep: #F7FCFB;
+
+    --metal-surface: #C5D3D2;
+    --metal-surface-light: #EDF5F4;
+
+    --metal-cyan: #00AFA5;
+    --metal-cyan-soft: #007F79;
+    --metal-mint: #D5F5F1;
+
+    --metal-text: #102B31;
+    --metal-muted: #5D777B;
+
+    --metal-border: rgba(0, 139, 132, 0.20);
+
+    --metal-glow:
+        0 0 25px rgba(0, 175, 165, 0.12);
+
+    --metal-shadow:
+        0 24px 60px rgba(20, 55, 60, 0.14);
+
+    --chrome-edge:
+        rgba(255, 255, 255, 0.95);
+
+    background-image:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(0, 175, 165, 0.10),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(80, 130, 140, 0.10),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            var(--metal-bg),
+            var(--metal-bg-soft)
+        );
+}
+
+
+/* =========================================================
+   02. GLOBAL
+========================================================= */
+
+.demo-three *,
+.demo-three *::before,
+.demo-three *::after {
+    box-sizing: border-box;
+}
+
+.demo-three a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.demo-three button,
+.demo-three input {
+    font: inherit;
+}
+
+.demo-three button {
+    cursor: pointer;
+}
+
+#demo3-app {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+
+/* ATMOSPHERE */
+
+#demo3-app::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 75% 25%,
+            rgba(0, 214, 201, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(185, 247, 240, 0.045),
+            transparent 30%
+        );
+}
+
+
+/* TECH GRID */
+
+.demo-three::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    opacity: 0.10;
+
+    background-image:
+        linear-gradient(
+            rgba(117, 243, 231, 0.055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(117, 243, 231, 0.055) 1px,
+            transparent 1px
+        );
+
+    background-size: 75px 75px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 18%,
+            black 82%,
+            transparent
+        );
+}
+
+html[data-theme="light"] .demo-three::before {
+    opacity: 0.17;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 110, 115, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 110, 115, 0.07) 1px,
+            transparent 1px
+        );
+}
+
+
+/* =========================================================
+   03. HEADER
+========================================================= */
+
+.demo3-header {
+    position: relative;
+    z-index: 20;
+
+    width: min(1440px, calc(100% - 80px));
+    min-height: 100px;
+
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--metal-border);
+}
+
+.demo3-logo {
+    color: var(--metal-text);
+
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    transition: color 0.3s ease;
+}
+
+.demo3-logo:hover {
+    color: var(--metal-cyan);
+}
+
+.demo3-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* =========================================================
+   04. LANGUAGE CAPSULE
+========================================================= */
+
+.language-capsule {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 5px;
+
+    background: rgba(30, 55, 62, 0.45);
+
+    border: 1px solid var(--metal-border);
+    border-radius: 50px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.language-option {
+    min-width: 38px;
+    height: 32px;
+
+    padding: 0 10px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: transparent;
+
+    color: var(--metal-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.language-option:hover {
+    color: var(--metal-cyan);
+}
+
+.language-option.active {
+    background: var(--metal-cyan);
+    color: #07151C;
+
+    box-shadow:
+        0 0 18px rgba(0, 214, 201, 0.28);
+}
+
+
+/* =========================================================
+   05. THEME ORB
+========================================================= */
+
+.theme-orb {
+    position: relative;
+
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    border: 1px solid var(--metal-border);
+
+    background: rgba(30, 55, 62, 0.45);
+
+    color: var(--metal-text);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: var(--metal-glow);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        background 0.4s ease;
+}
+
+.theme-orb:hover {
+    transform: rotate(18deg) scale(1.08);
+    border-color: var(--metal-cyan);
+
+    box-shadow: var(--metal-glow);
+}
+
+.theme-icon {
+    position: absolute;
+
+    font-size: 21px;
+    line-height: 1;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.4s ease;
+}
+
+.theme-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+}
+
+html[data-theme="light"] .theme-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+}
+
+html[data-theme="light"] .theme-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+
+/* =========================================================
+   06. HERO
+========================================================= */
+
+.demo3-hero {
+    position: relative;
+    isolation: isolate;
+
+    width: min(1440px, calc(100% - 80px));
+    min-height: 760px;
+
+    margin-inline: auto;
+    padding-block: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* CENTRAL CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+
+    width: min(700px, 100%);
+
+    margin-inline: auto;
+
+    text-align: center;
+    color: var(--metal-text);
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+    color: var(--metal-cyan);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+    content: "";
+
+    width: 25px;
+    height: 1px;
+
+    background: var(--metal-cyan);
+}
+
+.hero-content h1 {
+    max-width: 700px;
+
+    margin: 0 auto 25px;
+
+    color: var(--metal-text);
+
+    font-size: clamp(38px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.35;
+
+    letter-spacing: -1px;
+
+    text-shadow:
+        0 0 35px rgba(0, 214, 201, 0.10);
+}
+
+.hero-content p {
+    max-width: 480px;
+
+    margin: 0 auto 35px;
+
+    color: var(--metal-muted);
+
+    font-size: 16px;
+    line-height: 2;
+}
+
+
+/* HERO BUTTON */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 54px;
+    padding: 0 30px;
+
+    border: 1px solid var(--metal-cyan);
+    border-radius: 50px;
+
+    background: var(--metal-cyan);
+    color: #07151C !important;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 30px rgba(0, 214, 201, 0.16);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 214, 201, 0.3);
+}
+
+
+/* =========================================================
+   07. METALLIC SCENE
+========================================================= */
+
+.hero-scene {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    perspective: 1600px;
+}
+
+.crystal-field {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   08. MIRROR CHROME MATERIAL
+========================================================= */
+
+#demo3-app .crystal-field .crystal {
+
+    position: absolute;
+    display: block;
+    overflow: hidden;
+
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    will-change: transform;
+
+    --motion-x: 0px;
+    --motion-y: 0px;
+    --motion-z: 0px;
+
+    --motion-angle: 0deg;
+
+    --motion-axis-x: 1;
+    --motion-axis-y: 0.5;
+    --motion-axis-z: 0.3;
+
+    --motion-scale: 1;
+
+    transform:
+        perspective(900px)
+        translate3d(
+            var(--motion-x),
+            var(--motion-y),
+            var(--motion-z)
+        )
+        rotate3d(
+            var(--motion-axis-x),
+            var(--motion-axis-y),
+            var(--motion-axis-z),
+            var(--motion-angle)
+        )
+        scale(var(--motion-scale));
+}
+
+/* CHROME FACET REFLECTION */
+
+#demo3-app .crystal-field .crystal::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.95),
+            transparent 13%
+        ),
+        linear-gradient(
+            35deg,
+            transparent 22%,
+            rgba(255,255,255,0.52) 23%,
+            transparent 27%
+        ),
+        linear-gradient(
+            145deg,
+            transparent 45%,
+            rgba(0,214,201,0.26) 57%,
+            transparent 72%
+        ),
+        linear-gradient(
+            45deg,
+            transparent 70%,
+            rgba(255,255,255,0.55) 73%,
+            transparent 80%
+        );
+
+    clip-path: inherit;
+
+    opacity: 0.9;
+}
+
+
+/* CHROME LIGHT STREAK */
+
+#demo3-app .crystal-field .crystal::after {
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+    height: 2px;
+
+    top: 22%;
+    left: 7%;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.98) 35%,
+            rgba(117,243,231,0.85) 70%,
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,0.6),
+        0 0 16px rgba(0,214,201,0.35);
+
+    transform: rotate(-24deg);
+
+    opacity: 0.9;
+}
+
+
+
+
+/* ---------------------------------------------------------
+   01 - SPLIT POLYGON
+   Large upper-right fragment
+--------------------------------------------------------- */
+
+
+/* =========================================================
+   CRYSTAL POSITIONS
+   Seven Independent Metallic Fragments
+========================================================= */
+
+/* 01 - UPPER RIGHT */
+
+.demo-three .crystal-one {
+    width: 190px;
+    height: 155px;
+    top: 8%;
+    right: 11%;
+
+    clip-path: polygon(
+        12% 0%, 72% 8%, 100% 38%, 76% 62%,
+        88% 100%, 30% 84%, 0% 48%, 24% 25%
+    );
+
+    --motion-axis-x: 1;
+    --motion-axis-y: 0.5;
+    --motion-axis-z: 0.3;
+
+    z-index: 3;
+}
+
+/* 02 - UPPER LEFT */
+
+.demo-three .crystal-two {
+    width: 145px;
+    height: 185px;
+    top: 25%;
+    left: 10%;
+
+    clip-path: polygon(
+        35% 0%, 100% 18%, 80% 54%, 100% 82%,
+        42% 100%, 0% 62%, 20% 30%
+    );
+
+    --motion-axis-x: 0.3;
+    --motion-axis-y: 1;
+    --motion-axis-z: 0.6;
+
+    z-index: 4;
+}
+
+/* 03 - RIGHT BLADE */
+
+.demo-three .crystal-three {
+    width: 115px;
+    height: 190px;
+    top: 43%;
+    right: 5%;
+
+    clip-path: polygon(
+        40% 0%, 100% 22%, 70% 48%,
+        88% 100%, 24% 80%, 0% 34%
+    );
+
+    --motion-axis-x: 0.5;
+    --motion-axis-y: 0.3;
+    --motion-axis-z: 1;
+
+    z-index: 3;
+}
+
+/* 04 - LEFT HORIZONTAL BLADE */
+
+.demo-three .crystal-four {
+    width: 180px;
+    height: 105px;
+    top: 54%;
+    left: 4%;
+
+    clip-path: polygon(
+        0% 24%, 58% 0%, 100% 18%, 76% 52%,
+        92% 100%, 30% 76%, 12% 100%
+    );
+
+    --motion-axis-x: 1;
+    --motion-axis-y: 0.2;
+    --motion-axis-z: 0.7;
+
+    z-index: 5;
+}
+
+/* 05 - LOWER RIGHT */
+
+.demo-three .crystal-five {
+    width: 175px;
+    height: 130px;
+    bottom: 8%;
+    right: 20%;
+
+    clip-path: polygon(
+        0% 20%, 32% 0%, 65% 13%, 100% 0%,
+        82% 58%, 100% 100%, 35% 82%, 12% 100%
+    );
+
+    --motion-axis-x: 0.4;
+    --motion-axis-y: 1;
+    --motion-axis-z: 0.3;
+
+    z-index: 2;
+}
+
+/* 06 - LOWER LEFT */
+
+.demo-three .crystal-six {
+    width: 130px;
+    height: 160px;
+    bottom: 7%;
+    left: 20%;
+
+    clip-path: polygon(
+        24% 0%, 72% 12%, 100% 43%, 75% 67%,
+        84% 100%, 15% 86%, 0% 40%
+    );
+
+    --motion-axis-x: 0.6;
+    --motion-axis-y: 0.3;
+    --motion-axis-z: 1;
+
+    z-index: 4;
+}
+
+/* 07 - UPPER CENTER */
+
+.demo-three .crystal-seven {
+    width: 85px;
+    height: 105px;
+    top: 7%;
+    left: 47%;
+
+    clip-path: polygon(
+        25% 0%, 100% 20%, 75% 48%,
+        90% 100%, 20% 78%, 0% 32%
+    );
+
+    --motion-axis-x: 1;
+    --motion-axis-y: 0.7;
+    --motion-axis-z: 0.2;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   10. LIGHT THEME CHROME
+========================================================= */
+
+html[data-theme="light"] .demo-three .crystal-field .crystal {
+    background:
+        linear-gradient(
+            125deg,
+            #FFFFFF 0%,
+            #DCE9E8 10%,
+            #82999A 20%,
+            #FFFFFF 30%,
+            #A5BCBC 42%,
+            #637C7D 53%,
+            #F9FFFF 66%,
+            #A4BBBB 80%,
+            #FFFFFF 100%
+        );
+
+    border-color: rgba(55, 105, 105, 0.45);
+
+    box-shadow:
+        inset 2px 2px 4px rgba(255, 255, 255, 0.98),
+        inset -4px -5px 10px rgba(45, 75, 75, 0.22),
+        0 16px 28px rgba(40, 75, 75, 0.20),
+        0 0 18px rgba(0, 175, 165, 0.10);
+}
+
+html[data-theme="light"] .demo-three .crystal-field .crystal::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.98),
+            transparent 13%
+        ),
+        linear-gradient(
+            35deg,
+            transparent 22%,
+            rgba(255,255,255,0.75) 23%,
+            transparent 27%
+        ),
+        linear-gradient(
+            145deg,
+            transparent 45%,
+            rgba(0,175,165,0.20) 57%,
+            transparent 72%
+        ),
+        linear-gradient(
+            45deg,
+            transparent 70%,
+            rgba(255,255,255,0.8) 73%,
+            transparent 80%
+        );
+}
+
+html[data-theme="light"] .demo-three .crystal-field .crystal::after {
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,1) 35%,
+            rgba(0,140,135,0.65) 70%,
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 16px rgba(0,175,165,0.25);
+}
+
+
+
+/* =========================================================
+   11. COUNTDOWN
+   PREMIUM DIGITAL DISPLAY
+========================================================= */
+
+.demo-three .demo3-countdown {
+    position: relative;
+    z-index: 10;
+
+    width: min(1100px, calc(100% - 80px));
+    margin: 0 auto;
+
+    padding: 48px 0 90px;
+
+    border-top: 1px solid var(--metal-border);
+}
+
+.demo-three .countdown-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    direction: ltr;
+    gap: clamp(24px, 4vw, 58px);
+}
+
+/* TIME UNITS */
+
+.demo-three .countdown-unit {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+    padding: 12px 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    transition: transform 0.35s ease;
+}
+
+.demo-three .countdown-unit:hover {
+    transform: translateY(-4px);
+}
+
+/* DIGITAL NUMBERS */
+
+.demo-three .countdown-number {
+    display: block;
+
+    color: var(--metal-text);
+
+    font-family: "Orbitron", monospace;
+    font-size: clamp(58px, 7.5vw, 88px);
+    font-weight: 900;
+
+    line-height: 0.95;
+    letter-spacing: -4px;
+
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+
+    text-shadow:
+        0 0 10px rgba(0, 214, 201, 0.22),
+        0 0 25px rgba(0, 214, 201, 0.12),
+        0 0 50px rgba(0, 214, 201, 0.05);
+}
+
+/* SMALL LABELS BESIDE NUMBERS */
+
+.demo-three .countdown-unit small {
+    display: block;
+
+    color: var(--metal-muted);
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+    align-self: center;
+
+    opacity: 0.85;
+}
+
+/* VERTICAL DIVIDERS */
+
+.demo-three .countdown-divider {
+    flex: 0 0 1px;
+
+    width: 1px;
+    height: 48px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--metal-border),
+        transparent
+    );
+
+    opacity: 0.8;
+}
+
+/* SUBTLE HOVER ACCENT */
+
+.demo-three .countdown-unit:hover .countdown-number {
+    text-shadow:
+        0 0 12px rgba(0, 214, 201, 0.3),
+        0 0 30px rgba(0, 214, 201, 0.17);
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .demo-three .countdown-number {
+    text-shadow:
+        0 0 10px rgba(0, 189, 178, 0.16),
+        0 0 25px rgba(0, 189, 178, 0.08);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .demo-three .demo3-countdown {
+        width: calc(100% - 36px);
+        padding: 38px 0 65px;
+    }
+
+    .demo-three .countdown-container {
+        gap: clamp(10px, 3vw, 22px);
+    }
+
+    .demo-three .countdown-unit {
+        gap: 7px;
+    }
+
+    .demo-three .countdown-number {
+        font-size: clamp(36px, 8vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .demo-three .countdown-unit small {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .demo-three .countdown-divider {
+        height: 32px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .demo-three .countdown-container {
+        gap: 7px;
+    }
+
+    .demo-three .countdown-unit {
+        gap: 5px;
+    }
+
+    .demo-three .countdown-number {
+        font-size: 29px;
+        letter-spacing: -1px;
+    }
+
+    .demo-three .countdown-unit small {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .demo-three .countdown-divider {
+        height: 24px;
+    }
+}
+
+
+
+/* =========================================================
+   12. NEWSLETTER
+========================================================= */
+
+.demo3-newsletter {
+    position: relative;
+    z-index: 5;
+
+    width: min(1000px, calc(100% - 80px));
+
+    margin: 0 auto 100px;
+
+    padding: 75px 35px;
+
+    text-align: center;
+
+    background: rgba(23, 38, 45, 0.70);
+
+    border: 1px solid var(--metal-border);
+    border-radius: 28px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    overflow: hidden;
+}
+
+html[data-theme="light"] .demo3-newsletter {
+    background: rgba(255, 255, 255, 0.68);
+}
+
+
+/* NEWSLETTER ATMOSPHERE */
+
+.demo3-newsletter::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    top: -190px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: rgba(0, 214, 201, 0.17);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+}
+
+.newsletter-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+
+    margin-inline: auto;
+}
+
+.newsletter-eyebrow {
+    color: var(--metal-cyan);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.newsletter-content h2 {
+    margin: 20px 0;
+
+    color: var(--metal-text);
+
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+}
+
+.newsletter-content > p {
+    color: var(--metal-muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* NEWSLETTER FORM */
+
+.newsletter-form {
+    width: 100%;
+    max-width: 540px;
+
+    margin: 35px auto 0;
+
+    padding: 7px;
+
+    display: flex;
+    align-items: center;
+
+    background: var(--metal-bg);
+
+    border: 1px solid var(--metal-border);
+    border-radius: 60px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.newsletter-form:focus-within {
+    border-color: var(--metal-cyan);
+
+    box-shadow:
+        0 0 25px rgba(0, 214, 201, 0.12);
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+
+    padding: 0 20px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--metal-text);
+
+    font-size: 13px;
+}
+
+.newsletter-form input::placeholder {
+    color: var(--metal-muted);
+    opacity: 0.8;
+}
+
+.newsletter-form button {
+    min-width: 115px;
+    height: 48px;
+
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: var(--metal-cyan);
+    color: #07151C;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 20px rgba(0, 214, 201, 0.28);
+}
+
+.newsletter-message {
+    min-height: 24px;
+    margin-top: 15px;
+
+    font-size: 13px;
+}
+
+
+
+/* =========================================================
+   13. FOOTER
+   ARCTIC CYBER SIGNATURE
+========================================================= */
+
+.demo-three .demo3-footer {
+    position: relative;
+    z-index: 5;
+
+    width: min(1440px, calc(100% - 80px));
+    min-height: 125px;
+
+    margin-inline: auto;
+    padding: 28px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    border-top: 1px solid var(--metal-border);
+}
+
+/* BRAND */
+
+.demo-three .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.demo-three .footer-logo {
+    color: var(--metal-text);
+    font-family: "Orbitron", monospace;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.demo-three .footer-logo span {
+    color: var(--metal-cyan);
+}
+
+.demo-three .footer-logo:hover {
+    color: var(--metal-cyan);
+}
+
+.demo-three .footer-tagline {
+    color: var(--metal-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.75;
+}
+
+/* NAVIGATION */
+
+.demo-three .footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 38px);
+}
+
+.demo-three .footer-nav a {
+    position: relative;
+    color: var(--metal-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.demo-three .footer-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    width: 0;
+    height: 1px;
+    background: var(--metal-cyan);
+    transition: width 0.3s ease;
+}
+
+html[dir="ltr"] .demo-three .footer-nav a::after {
+    right: auto;
+    left: 0;
+}
+
+.demo-three .footer-nav a:hover {
+    color: var(--metal-cyan);
+}
+
+.demo-three .footer-nav a:hover::after {
+    width: 100%;
+}
+
+/* COPYRIGHT */
+
+.demo-three .footer-copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+
+    color: var(--metal-muted);
+    font-size: 9px;
+    line-height: 1.7;
+    letter-spacing: 0.7px;
+    opacity: 0.8;
+}
+
+html[dir="rtl"] .demo-three .footer-copyright {
+    align-items: flex-start;
+}
+
+.demo-three .footer-copyright span:first-child {
+    color: var(--metal-text);
+    font-family: "Orbitron", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .demo-three .footer-logo {
+    text-shadow: 0 0 16px rgba(0, 189, 178, 0.08);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .demo-three .demo3-footer {
+        width: calc(100% - 36px);
+        min-height: auto;
+
+        padding: 30px 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .demo-three .footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .demo-three .footer-nav {
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .demo-three .footer-copyright {
+        align-items: center;
+        text-align: center;
+    }
+
+    html[dir="rtl"] .demo-three .footer-copyright {
+        align-items: center;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .demo-three .footer-nav {
+        gap: 15px;
+    }
+
+    .demo-three .footer-nav a {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   14. RTL / LTR
+========================================================= */
+
+html[dir="rtl"] .demo3-hero {
+    direction: rtl;
+}
+
+html[dir="ltr"] .demo3-hero {
+    direction: ltr;
+}
+
+html[dir="rtl"] .hero-eyebrow {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .hero-content h1 {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .newsletter-form {
+    direction: rtl;
+}
+
+html[dir="ltr"] .newsletter-form {
+    direction: ltr;
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .demo3-hero {
+        min-height: 700px;
+        padding-block: 80px;
+    }
+
+    .hero-content {
+        width: min(620px, 90%);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(38px, 6vw, 60px);
+    }
+
+    .demo-three .crystal-one {
+        width: 145px;
+        height: 120px;
+
+        top: 8%;
+        right: 5%;
+    }
+
+    .demo-three .crystal-two {
+        width: 110px;
+        height: 145px;
+
+        top: 27%;
+        left: 4%;
+    }
+
+    .demo-three .crystal-three {
+        width: 85px;
+        height: 145px;
+
+        right: 2%;
+    }
+
+    .demo-three .crystal-four {
+        width: 130px;
+        height: 80px;
+
+        left: 2%;
+    }
+
+    .demo-three .crystal-five {
+        width: 135px;
+        height: 105px;
+
+        right: 12%;
+        bottom: 6%;
+    }
+
+    .demo-three .crystal-six {
+        width: 100px;
+        height: 130px;
+
+        left: 12%;
+        bottom: 6%;
+    }
+
+    .demo-three .crystal-seven {
+        width: 70px;
+        height: 85px;
+
+        top: 5%;
+    }
+
+}
+
+
+/* =========================================================
+   16. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .demo3-header,
+    .demo3-hero,
+    .demo3-footer {
+        width: calc(100% - 36px);
+    }
+
+    .demo3-header {
+        min-height: 78px;
+    }
+
+    .demo3-logo {
+        font-size: 20px;
+        letter-spacing: 3px;
+    }
+
+    .demo3-controls {
+        gap: 8px;
+    }
+
+    .language-capsule {
+        padding: 3px;
+    }
+
+    .language-option {
+        min-width: 32px;
+        height: 29px;
+        padding-inline: 7px;
+    }
+
+    .theme-orb {
+        width: 39px;
+        height: 39px;
+    }
+
+
+    /* HERO */
+
+    .demo3-hero {
+        min-height: 680px;
+
+        padding-block: 100px 70px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(34px, 9vw, 46px);
+        line-height: 1.4;
+    }
+
+    .hero-content p {
+        max-width: 340px;
+
+        font-size: 14px;
+    }
+
+    .hero-eyebrow {
+        font-size: 10px;
+        gap: 7px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+        width: 17px;
+    }
+
+
+    /* MOBILE METALLIC SCENE */
+
+    .demo-three .hero-scene {
+        opacity: 0.58;
+    }
+
+    .demo-three .crystal-one {
+        width: 95px;
+        height: 78px;
+
+        top: 5%;
+        right: 2%;
+    }
+
+    .demo-three .crystal-two {
+        width: 72px;
+        height: 110px;
+
+        top: 24%;
+        left: 0%;
+    }
+
+    .demo-three .crystal-three {
+        width: 58px;
+        height: 105px;
+
+        top: 48%;
+        right: 0%;
+    }
+
+    .demo-three .crystal-four {
+        width: 90px;
+        height: 58px;
+
+        top: 58%;
+        left: -2%;
+    }
+
+    .demo-three .crystal-five {
+        width: 95px;
+        height: 72px;
+
+        bottom: 5%;
+        right: 5%;
+    }
+
+    .demo-three .crystal-six {
+        width: 68px;
+        height: 92px;
+
+        bottom: 5%;
+        left: 7%;
+    }
+
+    .demo-three .crystal-seven {
+        width: 48px;
+        height: 65px;
+
+        top: 4%;
+        left: 46%;
+    }
+
+
+    /* COUNTDOWN */
+
+    .demo3-countdown {
+        width: calc(100% - 36px);
+
+        padding-block: 55px 75px;
+    }
+
+    .demo3-countdown h2 {
+        font-size: 23px;
+        margin-bottom: 35px;
+    }
+
+    .countdown-container {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 18px 12px;
+    }
+
+    .countdown-unit {
+        min-width: 0;
+        padding: 20px 10px;
+    }
+
+    .countdown-unit span {
+        font-size: 46px;
+    }
+
+
+    /* NEWSLETTER */
+
+    .demo3-newsletter {
+        width: calc(100% - 36px);
+
+        margin-bottom: 65px;
+
+        padding: 55px 20px;
+
+        border-radius: 22px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 8px;
+
+        padding: 8px;
+
+        border-radius: 20px;
+    }
+
+    .newsletter-form input {
+        width: 100%;
+        height: 48px;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
+
+    /* FOOTER */
+
+    .demo3-footer {
+        min-height: 85px;
+
+        gap: 15px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   17. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .demo3-logo {
+        font-size: 17px;
+    }
+
+    .demo3-controls {
+        gap: 5px;
+    }
+
+    .theme-orb {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .countdown-unit span {
+        font-size: 40px;
+    }
+
+    .demo-three .crystal-one {
+        width: 78px;
+        height: 65px;
+    }
+
+    .demo-three .crystal-two {
+        width: 58px;
+        height: 90px;
+    }
+
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY
+========================================================= */
+
+.demo-three button:focus-visible,
+.demo-three a:focus-visible,
+.demo-three input:focus-visible {
+    outline: 2px solid var(--metal-cyan);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-three *,
+    .demo-three *::before,
+    .demo-three *::after {
+        animation: none !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+    #demo3-app .crystal-field .crystal {
+        translate: none !important;
+        rotate: none !important;
+        scale: 1 !important;
+    }
+
+}
+
+
+
+/* =========================================================
+   DEMO 03 - HERO / COUNTDOWN VISUAL CONNECTION
+========================================================= */
+
+/* Pull countdown closer to hero */
+
+.demo-three .demo3-countdown {
+    position: relative;
+    z-index: 10;
+
+    margin-top: -30px;
+    padding-top: 25px;
+
+    border-top: none;
+
+    isolation: isolate;
+}
+
+/* Soft arctic light between hero and countdown */
+
+.demo-three .demo3-countdown::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: -65px;
+    left: 50%;
+
+    width: min(750px, 90%);
+    height: 150px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 214, 201, 0.10) 0%,
+        rgba(0, 214, 201, 0.045) 35%,
+        transparent 72%
+    );
+
+    filter: blur(18px);
+
+    pointer-events: none;
+}
+
+/* Keep countdown content above the light */
+
+.demo-three .countdown-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Light theme */
+
+html[data-theme="light"] .demo-three .demo3-countdown::before {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 189, 178, 0.13) 0%,
+        rgba(0, 189, 178, 0.045) 40%,
+        transparent 72%
+    );
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 700px) {
+    .demo-three .demo3-countdown {
+        margin-top: -15px;
+        padding-top: 20px;
+    }
+
+    .demo-three .demo3-countdown::before {
+        top: -45px;
+        height: 110px;
+    }
+}
+
+
+/* =========================================================
+   12. ABOUT SECTION
+   ARCTIC EDITORIAL DESIGN
+========================================================= */
+
+.demo-three .demo3-about {
+    position: relative;
+    z-index: 5;
+
+    width: min(1100px, calc(100% - 80px));
+    margin: 0 auto;
+
+    padding: 85px 0 95px;
+
+    border-top: 1px solid var(--metal-border);
+}
+
+.demo-three .about-inner {
+    position: relative;
+}
+
+.demo-three .about-heading {
+    max-width: 760px;
+    margin-bottom: 38px;
+}
+
+.demo-three .about-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--metal-cyan);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.demo-three .about-heading h2 {
+    margin: 0;
+
+    color: var(--metal-text);
+
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* CONTENT LAYOUT */
+
+.demo-three .about-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+.demo-three .about-description {
+    max-width: 650px;
+}
+
+.demo-three .about-description p {
+    margin: 0 0 17px;
+
+    color: var(--metal-muted);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2.3;
+}
+
+.demo-three .about-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .demo-three .demo3-about {
+        width: calc(100% - 36px);
+        padding: 60px 0 65px;
+    }
+
+    .demo-three .about-heading {
+        margin-bottom: 25px;
+    }
+
+    .demo-three .about-heading h2 {
+        font-size: clamp(25px, 6vw, 36px);
+    }
+
+    .demo-three .about-content {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .demo-three .about-description p {
+        font-size: 13px;
+        line-height: 2.2;
+    }
+
+}
+
+
+
+/* =========================================================
+   13. SOCIAL SIGNALS
+   ARCTIC CYBER INTERFACE
+========================================================= */
+
+.demo-three .demo3-social {
+    position: relative;
+    z-index: 5;
+
+    width: min(1100px, calc(100% - 80px));
+    margin: 0 auto;
+
+    padding: 30px 0 65px;
+
+    border-top: 1px solid var(--metal-border);
+}
+
+.demo-three .social-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.demo-three .social-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.demo-three .social-heading > span:first-child {
+    color: var(--metal-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.demo-three .social-index {
+    color: var(--metal-muted);
+    font-family: "Orbitron", monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+/* SOCIAL LINKS */
+
+.demo-three .social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.demo-three .social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: inherit;
+    text-decoration: none;
+
+    transition: transform 0.3s ease;
+}
+
+.demo-three .social-icon {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid var(--metal-border);
+    border-radius: 9px;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.demo-three .social-icon svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: var(--metal-muted);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke 0.3s ease;
+}
+
+.demo-three .social-icon svg .icon-fill {
+    fill: var(--metal-muted);
+    stroke: none;
+}
+
+.demo-three .linkedin-mark {
+    position: absolute;
+    color: var(--metal-muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.demo-three .social-label {
+    color: var(--metal-muted);
+
+    font-family: "Orbitron", monospace;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+
+    transition: color 0.3s ease;
+}
+
+/* HOVER */
+
+.demo-three .social-link:hover {
+    transform: translateY(-4px);
+}
+
+.demo-three .social-link:hover .social-icon {
+    border-color: var(--metal-cyan);
+    background: rgba(0, 214, 201, 0.07);
+
+    box-shadow:
+        0 0 12px rgba(0, 214, 201, 0.12),
+        inset 0 0 12px rgba(0, 214, 201, 0.04);
+}
+
+.demo-three .social-link:hover svg {
+    stroke: var(--metal-cyan);
+}
+
+.demo-three .social-link:hover .icon-fill,
+.demo-three .social-link:hover .linkedin-mark {
+    fill: var(--metal-cyan);
+    color: var(--metal-cyan);
+}
+
+.demo-three .social-link:hover .social-label {
+    color: var(--metal-cyan);
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .demo-three .social-icon {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .demo-three .demo3-social {
+        width: calc(100% - 36px);
+        padding: 30px 0 50px;
+    }
+
+    .demo-three .social-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .demo-three .social-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .demo-three .social-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .demo-three .social-label {
+        font-size: 6px;
+    }
+}
+
+
+/* =========================================================
+   DEMO 03 - CONTACT
+   COMPACT ARCTIC CONTACT BAR
+========================================================= */
+
+.demo-three .demo3-contact {
+    position: relative;
+    z-index: 5;
+
+    width: min(1100px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 30px 0 38px;
+
+    border-top: 1px solid var(--metal-border);
+}
+
+.demo-three .contact-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.demo-three .contact-heading {
+    flex-shrink: 0;
+    color: var(--metal-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.demo-three .contact-items {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(20px, 3vw, 42px);
+}
+
+.demo-three .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: inherit;
+    text-decoration: none;
+
+    transition: transform 0.3s ease;
+}
+
+.demo-three .contact-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--metal-border);
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.demo-three .contact-icon svg {
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+    stroke: var(--metal-muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke 0.3s ease;
+}
+
+.demo-three .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.demo-three .contact-info small {
+    color: var(--metal-muted);
+    font-family: "Orbitron", monospace;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    opacity: 0.7;
+}
+
+.demo-three .contact-info > span {
+    color: var(--metal-text);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.demo-three .contact-item:hover {
+    transform: translateY(-3px);
+}
+
+.demo-three .contact-item:hover .contact-icon {
+    border-color: var(--metal-cyan);
+    background: rgba(0, 214, 201, 0.07);
+}
+
+.demo-three .contact-item:hover .contact-icon svg {
+    stroke: var(--metal-cyan);
+}
+
+.demo-three .contact-item:hover .contact-info > span {
+    color: var(--metal-cyan);
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .demo-three .contact-icon {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .demo-three .contact-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .demo-three .contact-items {
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .demo-three .demo3-contact {
+        width: calc(100% - 36px);
+        padding: 28px 0 32px;
+    }
+
+    .demo-three .contact-items {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .demo-three .contact-item {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   DEMO 03 - CONTACT COPY BUTTONS
+========================================================= */
+
+.demo-three .contact-item {
+    position: relative;
+}
+
+.demo-three .contact-copy {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid var(--metal-border);
+    border-radius: 5px;
+
+    background: transparent;
+    cursor: pointer;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.demo-three .contact-copy svg {
+    width: 13px;
+    height: 13px;
+
+    fill: none;
+    stroke: var(--metal-muted);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke 0.3s ease;
+}
+
+.demo-three .contact-copy:hover {
+    border-color: var(--metal-cyan);
+    background: rgba(0, 214, 201, 0.08);
+    transform: translateY(-2px);
+}
+
+.demo-three .contact-copy:hover svg {
+    stroke: var(--metal-cyan);
+}
+
+.demo-three .contact-copy-message {
+    display: block;
+    min-height: 15px;
+    margin-top: 12px;
+
+    color: var(--metal-cyan);
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .demo-three .contact-copy {
+        margin-inline-start: auto;
+    }
+}
+
+.demo-three .contact-location-link {
+    color: var(--metal-text);
+    font-size: 11px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.demo-three .contact-location-link:hover {
+    color: var(--metal-cyan);
+}
+

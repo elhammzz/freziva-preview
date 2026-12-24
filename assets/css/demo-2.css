@@ -1,0 +1,3059 @@
+
+/* =========================================
+   FREZIVA - DEMO 2
+   COSMIC UNIVERSE
+   Dark + Light Theme
+========================================= */
+
+.demo-two {
+    --j-bg: #080b1b;
+    --j-bg-soft: #10152b;
+    --j-panel: rgba(18, 25, 49, 0.78);
+    --j-panel-solid: #121a32;
+    --j-text: #f3f5ff;
+    --j-muted: #a3acc6;
+    --j-subtle: #77819f;
+    --j-line: rgba(168, 174, 235, 0.15);
+    --j-accent: #a88cff;
+    --j-accent-strong: #637dff;
+    --j-accent-soft: rgba(168, 140, 255, 0.13);
+    --j-success: #63dfb0;
+    --j-radius: 18px;
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--j-bg);
+    color: var(--j-text);
+    font-family: inherit;
+}
+
+.demo-two *,
+.demo-two *::before,
+.demo-two *::after {
+    box-sizing: border-box;
+}
+
+.demo-two a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.demo-two button,
+.demo-two input {
+    font: inherit;
+}
+
+.demo-two .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   COSMIC BACKGROUND
+========================================= */
+
+.journey-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 75% 12%, rgba(81, 62, 166, 0.22), transparent 38%),
+        radial-gradient(ellipse at 12% 70%, rgba(25, 95, 180, 0.16), transparent 38%),
+        linear-gradient(145deg, #080b1b, #10112a 55%, #080d20);
+}
+
+.journey-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(160, 160, 230, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(160, 160, 230, 0.09) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.journey-glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2;
+    animation: cosmicGlow 12s ease-in-out infinite alternate;
+}
+
+.journey-glow-one {
+    top: 8%;
+    right: -180px;
+    background: #7651ff;
+}
+
+.journey-glow-two {
+    bottom: 5%;
+    left: -180px;
+    background: #168dff;
+    animation-delay: -5s;
+}
+
+.journey-orbit {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(168, 140, 255, 0.09);
+    border-radius: 50%;
+}
+
+.journey-orbit-one {
+    top: 8%;
+    right: -340px;
+    animation: backgroundOrbit 65s linear infinite;
+}
+
+.journey-orbit-two {
+    bottom: -360px;
+    left: -300px;
+    width: 600px;
+    height: 600px;
+    animation: backgroundOrbit 85s linear infinite reverse;
+}
+
+/* Nebula */
+
+.cosmic-nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.cosmic-nebula-one {
+    top: 12%;
+    left: 42%;
+    width: 430px;
+    height: 180px;
+    background: rgba(120, 63, 220, 0.17);
+    transform: rotate(-25deg);
+    animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.cosmic-nebula-two {
+    top: 45%;
+    right: -8%;
+    width: 350px;
+    height: 220px;
+    background: rgba(32, 112, 220, 0.16);
+    transform: rotate(35deg);
+    animation: nebulaFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.cosmic-nebula-three {
+    bottom: 5%;
+    left: 12%;
+    width: 390px;
+    height: 190px;
+    background: rgba(190, 67, 180, 0.12);
+    transform: rotate(-15deg);
+    animation: nebulaFloat 25s ease-in-out infinite alternate;
+}
+
+/* Stars */
+
+.cosmic-stars {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    pointer-events: none;
+}
+
+.cosmic-stars-one {
+    opacity: 0.65;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #b8c9ff, transparent),
+        radial-gradient(1px 1px at 160px 40px, #fff, transparent);
+    background-size: 190px 150px;
+    animation: starDrift 90s linear infinite;
+}
+
+.cosmic-stars-two {
+    opacity: 0.4;
+    background-image:
+        radial-gradient(1.5px 1.5px at 40px 60px, #d8c7ff, transparent),
+        radial-gradient(1px 1px at 130px 110px, #fff, transparent),
+        radial-gradient(2px 2px at 180px 25px, #a9caff, transparent);
+    background-size: 240px 190px;
+    animation: starDrift 120s linear infinite reverse;
+}
+
+.cosmic-stars-three {
+    opacity: 0.25;
+    background-image:
+        radial-gradient(2px 2px at 70px 20px, #fff, transparent),
+        radial-gradient(1px 1px at 150px 90px, #c5aaff, transparent);
+    background-size: 270px 230px;
+    animation: starTwinkle 5s ease-in-out infinite alternate;
+}
+
+/* Cosmic dust */
+
+.cosmic-dust {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c4b3ff;
+    box-shadow: 0 0 14px 3px rgba(168, 140, 255, 0.5);
+}
+
+.cosmic-dust-one {
+    top: 28%;
+    left: 15%;
+    animation: dustFloat 9s ease-in-out infinite;
+}
+
+.cosmic-dust-two {
+    top: 65%;
+    right: 18%;
+    width: 3px;
+    height: 3px;
+    animation: dustFloat 12s ease-in-out infinite reverse;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.journey-header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--j-line);
+    background: rgba(8, 11, 27, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.journey-nav {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.journey-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--j-text);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-symbol {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transform: skew(-15deg);
+}
+
+.brand-symbol span {
+    width: 5px;
+    height: 19px;
+    border-radius: 5px;
+    background: var(--j-accent);
+    box-shadow: 0 0 12px rgba(168, 140, 255, 0.4);
+}
+
+.brand-symbol span:nth-child(2) {
+    height: 25px;
+}
+
+.brand-symbol span:nth-child(3) {
+    height: 14px;
+}
+
+.journey-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.journey-icon-button {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--j-line);
+    border-radius: 11px;
+    background: var(--j-panel);
+    color: var(--j-text);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.journey-icon-button:hover {
+    border-color: var(--j-accent);
+    color: var(--j-accent);
+    transform: translateY(-2px);
+}
+
+#languageLabel {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.journey-hero {
+    position: relative;
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 65px 0 55px;
+    border-bottom: 1px solid var(--j-line);
+}
+
+.journey-hero > .container {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    width: min(670px, 62%);
+}
+
+.journey-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    margin-bottom: 22px;
+    border: 1px solid var(--j-line);
+    border-radius: 30px;
+    background: rgba(168, 140, 255, 0.08);
+    color: var(--j-muted);
+    font-size: 12px;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--j-success);
+    box-shadow: 0 0 12px rgba(99, 223, 176, 0.8);
+    animation: statusPulse 1.8s infinite;
+}
+
+.hero-eyebrow {
+    margin: 0 0 13px;
+    color: var(--j-accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero-title {
+    max-width: 650px;
+    margin: 0;
+    color: var(--j-text);
+    font-size: clamp(34px, 4.5vw, 58px);
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -1.5px;
+}
+
+.hero-title > span {
+    display: block;
+}
+
+.hero-title-highlight {
+    color: var(--j-accent);
+    text-shadow: 0 0 30px rgba(168, 140, 255, 0.22);
+}
+
+.hero-description {
+    max-width: 550px;
+    margin: 17px 0 22px;
+    color: var(--j-muted);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.journey-scroll-link,
+.journey-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--j-accent);
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.journey-scroll-link:hover,
+.journey-text-link:hover {
+    gap: 15px;
+    color: var(--j-text);
+}
+
+.journey-scroll-link i,
+.journey-text-link i {
+    font-size: 15px;
+}
+
+/* =========================================
+   COSMIC PLANET SCENE
+========================================= */
+
+.hero-decoration.cosmic-scene {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 390px;
+    height: 390px;
+    perspective: 1000px;
+    isolation: isolate;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cosmic-scene::before {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    background: rgba(108, 78, 255, 0.12);
+    filter: blur(65px);
+    animation: planetAtmosphere 8s ease-in-out infinite alternate;
+}
+
+.planet-atmosphere {
+    position: absolute;
+    inset: 7%;
+    border: 1px solid rgba(177, 150, 255, 0.15);
+    border-radius: 50%;
+    box-shadow:
+        0 0 45px rgba(116, 88, 255, 0.12),
+        inset 0 0 45px rgba(116, 88, 255, 0.08);
+    animation: atmospherePulse 7s ease-in-out infinite alternate;
+}
+
+.planet-back-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(116, 99, 255, 0.3), transparent 70%);
+    filter: blur(22px);
+    transform: translate(-50%, -50%);
+}
+
+.hero-core.cosmic-planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+}
+
+/* Planet sphere */
+
+.planet-sphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 28% 25%, #b5a5ff 0%, #6f62ce 16%, #383c91 42%, #171d55 72%, #080d2d 100%);
+    box-shadow:
+        inset -28px -12px 45px rgba(0, 0, 15, 0.85),
+        inset 12px 8px 25px rgba(194, 174, 255, 0.35),
+        0 0 25px rgba(120, 104, 255, 0.32),
+        0 0 75px rgba(83, 80, 210, 0.18);
+    animation: planetFloat 8s ease-in-out infinite;
+}
+
+.planet-surface {
+    position: absolute;
+    inset: -10%;
+    border-radius: 50%;
+    opacity: 0.65;
+    background:
+        repeating-linear-gradient(
+            165deg,
+            transparent 0 12px,
+            rgba(185, 150, 255, 0.12) 14px,
+            transparent 20px 31px
+        ),
+        radial-gradient(ellipse at 25% 45%, rgba(174, 133, 255, 0.45), transparent 35%),
+        radial-gradient(ellipse at 70% 60%, rgba(38, 120, 210, 0.5), transparent 40%);
+    animation: planetSurface 35s linear infinite;
+}
+
+.planet-clouds {
+    position: absolute;
+    inset: -15%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 25% 30%, rgba(224, 202, 255, 0.36), transparent 25%),
+        radial-gradient(ellipse at 65% 45%, rgba(104, 154, 255, 0.32), transparent 32%),
+        radial-gradient(ellipse at 45% 75%, rgba(189, 112, 255, 0.24), transparent 25%);
+    filter: blur(8px);
+    animation: cloudRotate 45s linear infinite;
+}
+
+.planet-highlight {
+    position: absolute;
+    top: 8%;
+    left: 14%;
+    width: 65%;
+    height: 35%;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(255,255,255,0.22), transparent 75%);
+    filter: blur(12px);
+    transform: rotate(-25deg);
+}
+
+.planet-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(115deg, transparent 30%, rgba(0, 0, 30, 0.15) 55%, rgba(0, 0, 20, 0.8) 100%);
+}
+
+/* Planet rings */
+
+.planet-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 330px;
+    height: 105px;
+    border: 2px solid rgba(184, 165, 255, 0.55);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+.planet-ring-back {
+    z-index: -1;
+    border-color: rgba(127, 111, 255, 0.48);
+    box-shadow: 0 0 14px rgba(135, 110, 255, 0.16);
+    clip-path: inset(0 0 50% 0);
+    animation: ringRotate 18s linear infinite;
+}
+
+.planet-ring-front {
+    z-index: 2;
+    border-color: rgba(191, 174, 255, 0.65);
+    box-shadow: 0 0 16px rgba(157, 134, 255, 0.2);
+    clip-path: inset(50% 0 0 0);
+    animation: ringRotate 18s linear infinite;
+}
+
+/* Orbits */
+
+.planet-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(168, 140, 255, 0.23);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.planet-orbit-one {
+    width: 320px;
+    height: 135px;
+    animation: orbitSpin 20s linear infinite;
+}
+
+.planet-orbit-two {
+    width: 360px;
+    height: 170px;
+    border-color: rgba(95, 173, 255, 0.18);
+    transform: translate(-50%, -50%) rotate(55deg);
+    animation: orbitSpin 27s linear infinite reverse;
+}
+
+.planet-orbit-three {
+    width: 390px;
+    height: 195px;
+    border-style: dashed;
+    border-color: rgba(181, 148, 255, 0.15);
+    transform: translate(-50%, -50%) rotate(-55deg);
+    animation: orbitSpin 36s linear infinite;
+}
+
+.orbit-satellite {
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c9b5ff;
+    box-shadow: 0 0 15px 3px rgba(164, 137, 255, 0.65);
+}
+
+.planet-orbit-two .orbit-satellite {
+    width: 6px;
+    height: 6px;
+    background: #83caff;
+    box-shadow: 0 0 13px 3px rgba(83, 177, 255, 0.7);
+}
+
+.cosmic-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d4c3ff;
+    box-shadow: 0 0 13px 3px rgba(168, 140, 255, 0.65);
+}
+
+.cosmic-particle-one {
+    top: 15%;
+    left: 24%;
+    animation: particleFloat 6s ease-in-out infinite;
+}
+
+.cosmic-particle-two {
+    top: 25%;
+    right: 9%;
+    width: 4px;
+    height: 4px;
+    animation: particleFloat 8s ease-in-out infinite reverse;
+}
+
+.cosmic-particle-three {
+    right: 15%;
+    bottom: 18%;
+    width: 6px;
+    height: 6px;
+    animation: particleFloat 7s ease-in-out infinite;
+}
+
+.cosmic-particle-four {
+    bottom: 10%;
+    left: 30%;
+    width: 3px;
+    height: 3px;
+    animation: particleFloat 9s ease-in-out infinite reverse;
+}
+
+.cosmic-particle-five {
+    top: 50%;
+    left: 3%;
+    width: 4px;
+    height: 4px;
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+.decoration-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 140, 255, 0.4), transparent);
+}
+
+.decoration-line-one {
+    top: 25%;
+    left: 0;
+    width: 100%;
+}
+
+.decoration-line-two {
+    bottom: 25%;
+    left: 0;
+    width: 100%;
+}
+
+.decoration-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--j-accent);
+    box-shadow: 0 0 15px var(--j-accent);
+}
+
+.decoration-dot-one {
+    top: 24%;
+    right: 18%;
+}
+
+.decoration-dot-two {
+    bottom: 24%;
+    left: 18%;
+}
+
+/* =========================================
+   SHARED SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    margin: 0 auto 27px;
+    text-align: center;
+}
+
+.section-kicker {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--j-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2,
+.countdown-heading h2 {
+    margin: 0;
+    color: var(--j-text);
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.section-heading p,
+.countdown-heading p {
+    margin: 7px 0 0;
+    color: var(--j-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.journey-countdown-section {
+    padding: 28px 0 35px;
+}
+
+.countdown-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(210px, 0.8fr) minmax(360px, 1.2fr);
+    align-items: center;
+    gap: 25px;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 25px 30px;
+    overflow: hidden;
+    border: 1px solid rgba(168, 140, 255, 0.24);
+    border-radius: var(--j-radius);
+    background: linear-gradient(115deg, rgba(29, 30, 72, 0.86), rgba(13, 22, 48, 0.94));
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.countdown-panel::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: 20%;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(123, 93, 255, 0.13);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.countdown-heading,
+.countdown-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.countdown-heading h2 {
+    font-size: 20px;
+}
+
+.countdown-heading p {
+    font-size: 11px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 9px;
+    direction: ltr;
+}
+
+.countdown-box {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 13px 7px;
+    border: 1px solid rgba(168, 140, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(5, 10, 29, 0.42);
+}
+
+.countdown-value {
+    color: var(--j-text);
+    font-size: clamp(25px, 3vw, 37px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+    color: var(--j-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.countdown-separator {
+    color: var(--j-accent);
+    font-size: 22px;
+    font-weight: 300;
+    transform: translateY(-5px);
+}
+
+.countdown-bottom-line {
+    position: absolute;
+    right: 30px;
+    bottom: 0;
+    left: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--j-accent), transparent);
+    opacity: 0.6;
+}
+
+/* =========================================
+   FREZIVA - DEMO 2 COUNTDOWN ANIMATION
+========================================= */
+
+.demo-two .countdown-box.is-changing {
+    animation: journeyCountdownCard .65s ease both;
+}
+
+.demo-two .countdown-box.is-changing .countdown-value {
+    animation: journeyCountdownNumber .45s ease both;
+}
+
+@keyframes journeyCountdownNumber {
+    0% {
+        opacity: .35;
+        transform: translateY(5px) scale(.95);
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes journeyCountdownCard {
+    0% {
+        border-color: rgba(168, 140, 255, 0.16);
+        box-shadow: none;
+    }
+
+    45% {
+        border-color: var(--j-accent);
+        box-shadow: 0 0 22px rgba(168, 140, 255, 0.25);
+    }
+
+    100% {
+        border-color: rgba(168, 140, 255, 0.16);
+        box-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-two .countdown-box.is-changing,
+    .demo-two .countdown-box.is-changing .countdown-value {
+        animation: none !important;
+    }
+}
+/* =========================================
+   PROGRESS
+========================================= */
+
+.journey-progress-section {
+    padding: 48px 0 55px;
+    border-top: 1px solid var(--j-line);
+    border-bottom: 1px solid var(--j-line);
+    background: rgba(10, 14, 36, 0.4);
+}
+
+.journey-progress-section .section-heading {
+    margin-bottom: 22px;
+}
+
+.progress-overview {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(210px, 0.7fr) minmax(250px, 1.3fr);
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto 35px;
+    padding: 19px 23px;
+    border: 1px solid var(--j-line);
+    border-radius: 15px;
+    background: var(--j-panel);
+}
+
+.progress-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--j-muted);
+    font-size: 10px;
+}
+
+.progress-number {
+    color: var(--j-text);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.percent-sign {
+    margin-inline-start: 2px;
+    color: var(--j-accent);
+    font-size: 18px;
+}
+
+.progress-caption {
+    max-width: 130px;
+    color: var(--j-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(150, 150, 205, 0.15);
+}
+
+.progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--j-accent-strong), var(--j-accent));
+    box-shadow: 0 0 15px rgba(168, 140, 255, 0.3);
+}
+
+.progress-fill-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    filter: blur(7px);
+}
+
+.progress-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--j-subtle);
+    font-size: 9px;
+    direction: ltr;
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.journey-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.journey-timeline::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    right: 9%;
+    left: 9%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--j-line), var(--j-accent), var(--j-line));
+    opacity: 0.55;
+}
+
+.timeline-item {
+    position: relative;
+    min-width: 0;
+    text-align: center;
+}
+
+.timeline-marker {
+    position: relative;
+    z-index: 1;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 1px solid var(--j-line);
+    border-radius: 50%;
+    background: var(--j-bg-soft);
+    color: var(--j-muted);
+    font-size: 14px;
+}
+
+.timeline-item.completed .timeline-marker {
+    border-color: rgba(99, 223, 176, 0.55);
+    background: rgba(99, 223, 176, 0.12);
+    color: var(--j-success);
+}
+
+.timeline-item.active .timeline-marker {
+    border-color: var(--j-accent);
+    background: rgba(168, 140, 255, 0.14);
+    box-shadow: 0 0 0 5px rgba(168, 140, 255, 0.06);
+}
+
+.timeline-item.active .timeline-marker span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--j-accent);
+    box-shadow: 0 0 12px var(--j-accent);
+}
+
+.timeline-content {
+    padding: 0 5px;
+}
+
+.timeline-step {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--j-subtle);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.timeline-content h3 {
+    margin: 0 0 5px;
+    color: var(--j-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.timeline-content p {
+    min-height: 38px;
+    margin: 0 auto 7px;
+    color: var(--j-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.timeline-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid var(--j-line);
+    border-radius: 20px;
+    color: var(--j-muted);
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.timeline-item.completed .timeline-status {
+    border-color: rgba(99, 223, 176, 0.22);
+    color: var(--j-success);
+}
+
+.timeline-item.active .timeline-status {
+    border-color: rgba(168, 140, 255, 0.3);
+    color: var(--j-accent);
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.journey-about-section {
+    padding: 65px 0;
+}
+
+.about-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-content {
+    width: 100%;
+}
+
+.about-content h2 {
+    margin: 0 0 14px;
+    color: var(--j-text);
+    font-size: clamp(23px, 2.7vw, 32px);
+    font-weight: 750;
+    line-height: 1.65;
+}
+
+.about-content p {
+    max-width: 680px;
+    margin: 0 auto 19px;
+    color: var(--j-muted);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.about-content .journey-text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.journey-contact-section {
+    padding: 55px 0 60px;
+    border-top: 1px solid var(--j-line);
+    background: rgba(10, 14, 36, 0.4);
+}
+
+.journey-contact-section .section-heading {
+    margin-bottom: 25px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--j-line);
+    border-radius: 14px;
+    background: var(--j-panel);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-item:hover {
+    border-color: rgba(168, 140, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--j-accent-soft);
+    color: var(--j-accent);
+    font-size: 16px;
+}
+
+.contact-details {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-details > span {
+    color: var(--j-muted);
+    font-size: 10px;
+}
+
+.contact-details a {
+    overflow-wrap: anywhere;
+    color: var(--j-text);
+    font-size: 12px;
+    direction: ltr;
+    text-align: right;
+}
+
+.copy-btn {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--j-line);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--j-muted);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.copy-btn:hover {
+    border-color: var(--j-accent);
+    color: var(--j-accent);
+}
+
+.copy-feedback {
+    position: absolute;
+    right: 50%;
+    bottom: 50%;
+    color: var(--j-success);
+    font-size: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(50%, 50%);
+    transition: 0.2s ease;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.contact-item.copied .copy-feedback {
+    opacity: 1;
+}
+/* =========================================
+   NEWSLETTER
+========================================= */
+
+.journey-newsletter {
+    max-width: 650px;
+    margin: 32px auto 0;
+    padding: 22px;
+    border: 1px solid var(--j-line);
+    border-radius: 15px;
+    background: var(--j-panel);
+    text-align: center;
+}
+
+.newsletter-heading h3 {
+    margin: 0 0 6px;
+    color: var(--j-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.newsletter-heading p {
+    margin: 0 0 15px;
+    color: var(--j-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 8px;
+}
+
+.newsletter-form input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--j-line);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(5, 9, 25, 0.4);
+    color: var(--j-text);
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.newsletter-form input:focus {
+    border-color: var(--j-accent);
+    box-shadow: 0 0 0 3px rgba(168, 140, 255, 0.1);
+}
+
+.newsletter-form input::placeholder {
+    color: var(--j-subtle);
+}
+
+.newsletter-form button {
+    min-width: 115px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, var(--j-accent-strong), var(--j-accent));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.newsletter-form button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.form-message {
+    min-height: 16px;
+    margin: 9px 0 0;
+    color: var(--j-muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.journey-footer {
+    border-top: 1px solid var(--j-line);
+    background: rgba(5, 8, 22, 0.78);
+}
+
+.footer-content {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-content > p {
+    margin: 0;
+    color: var(--j-muted);
+    font-size: 11px;
+}
+
+.footer-brand {
+    font-size: 16px;
+}
+
+.footer-brand .brand-symbol {
+    transform: scale(0.85) skew(-15deg);
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-socials a {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--j-line);
+    border-radius: 10px;
+    color: var(--j-muted);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.footer-socials a:hover {
+    border-color: var(--j-accent);
+    color: var(--j-accent);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--j-line);
+    color: var(--j-subtle);
+    font-size: 10px;
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--j-muted);
+    transition: 0.2s ease;
+}
+
+.back-to-top:hover {
+    color: var(--j-accent);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] .demo-two {
+    --j-bg: #f3f5ff;
+    --j-bg-soft: #e8edfa;
+    --j-panel: rgba(255, 255, 255, 0.84);
+    --j-panel-solid: #ffffff;
+    --j-text: #1c2340;
+    --j-muted: #65708b;
+    --j-subtle: #929bb1;
+    --j-line: rgba(76, 87, 135, 0.16);
+    --j-accent: #7657c8;
+    --j-accent-strong: #4776d7;
+    --j-accent-soft: rgba(118, 87, 200, 0.1);
+    --j-success: #159b70;
+    background: var(--j-bg);
+    color: var(--j-text);
+}
+
+[data-theme="light"] .journey-background {
+    background:
+        radial-gradient(ellipse at 75% 12%, rgba(174, 153, 240, 0.2), transparent 38%),
+        radial-gradient(ellipse at 12% 70%, rgba(104, 171, 225, 0.16), transparent 38%),
+        linear-gradient(145deg, #f6f8ff, #edf0fc 55%, #f7f8ff);
+}
+
+[data-theme="light"] .journey-grid {
+    opacity: 0.16;
+    background-image:
+        linear-gradient(rgba(91, 105, 163, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91, 105, 163, 0.09) 1px, transparent 1px);
+}
+
+[data-theme="light"] .journey-glow-one {
+    background: #a58bff;
+    opacity: 0.12;
+}
+
+[data-theme="light"] .journey-glow-two {
+    background: #70c6ef;
+    opacity: 0.13;
+}
+
+[data-theme="light"] .cosmic-nebula {
+    mix-blend-mode: multiply;
+    filter: blur(75px);
+    opacity: 0.5;
+}
+
+[data-theme="light"] .cosmic-nebula-one {
+    background: rgba(166, 130, 225, 0.19);
+}
+
+[data-theme="light"] .cosmic-nebula-two {
+    background: rgba(92, 163, 220, 0.17);
+}
+
+[data-theme="light"] .cosmic-nebula-three {
+    background: rgba(207, 133, 200, 0.14);
+}
+
+[data-theme="light"] .cosmic-stars {
+    opacity: 0.32;
+}
+
+[data-theme="light"] .journey-header {
+    background: rgba(246, 248, 255, 0.78);
+}
+
+[data-theme="light"] .countdown-panel {
+    background: linear-gradient(115deg, #ffffff, #edf0fc);
+}
+
+[data-theme="light"] .countdown-box {
+    background: rgba(231, 234, 249, 0.75);
+}
+
+[data-theme="light"] .journey-progress-section,
+[data-theme="light"] .journey-contact-section {
+    background: rgba(225, 231, 247, 0.45);
+}
+
+[data-theme="light"] .newsletter-form input {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="light"] .journey-footer {
+    background: rgba(233, 237, 250, 0.85);
+}
+
+[data-theme="light"] .planet-sphere {
+    background:
+        radial-gradient(ellipse at 28% 25%, #e5dcff 0%, #b4a1f2 20%, #7185cf 48%, #344a91 78%, #24316d 100%);
+    box-shadow:
+        inset -22px -12px 35px rgba(24, 35, 95, 0.42),
+        inset 12px 8px 25px rgba(255, 255, 255, 0.55),
+        0 0 25px rgba(120, 104, 255, 0.2),
+        0 0 75px rgba(83, 80, 210, 0.12);
+}
+
+[data-theme="light"] .planet-surface {
+    opacity: 0.45;
+}
+
+[data-theme="light"] .planet-clouds {
+    opacity: 0.7;
+}
+
+[data-theme="light"] .planet-shadow {
+    background: linear-gradient(115deg, transparent 30%, rgba(31, 45, 100, 0.08) 55%, rgba(28, 39, 90, 0.48) 100%);
+}
+
+[data-theme="light"] .planet-ring,
+[data-theme="light"] .planet-orbit {
+    border-color: rgba(105, 91, 190, 0.38);
+}
+
+[data-theme="light"] .cosmic-scene::before {
+    background: rgba(126, 112, 218, 0.13);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(99, 223, 176, 0.8);
+    }
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px rgba(99, 223, 176, 0.3);
+    }
+}
+
+@keyframes orbitSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotate(-22deg); }
+    to { transform: translate(-50%, -50%) rotate(338deg); }
+}
+
+@keyframes backgroundOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes planetFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes planetSurface {
+    from { transform: rotate(0deg) scale(1.05); }
+    to { transform: rotate(360deg) scale(1.05); }
+}
+
+@keyframes cloudRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes planetAtmosphere {
+    from { opacity: 0.45; transform: scale(0.95); }
+    to { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes atmospherePulse {
+    from { opacity: 0.45; transform: scale(0.98); }
+    to { opacity: 0.9; transform: scale(1.04); }
+}
+
+@keyframes nebulaFloat {
+    from { translate: -15px 0; }
+    to { translate: 25px 18px; }
+}
+
+@keyframes starDrift {
+    from { background-position: 0 0; }
+    to { background-position: 400px 300px; }
+}
+
+@keyframes starTwinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.55; }
+}
+
+@keyframes dustFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(15px, -22px, 0); }
+}
+
+@keyframes particleFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+    50% { transform: translate3d(8px, -15px, 0); opacity: 1; }
+}
+
+@keyframes cosmicGlow {
+    from { transform: scale(0.9); opacity: 0.12; }
+    to { transform: scale(1.12); opacity: 0.24; }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+    .journey-hero {
+        min-height: 450px;
+    }
+
+    .hero-content {
+        width: 68%;
+    }
+
+    .hero-decoration.cosmic-scene {
+        left: -5%;
+        transform: translateY(-50%) scale(0.82);
+    }
+
+    .countdown-panel {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        max-width: 700px;
+    }
+
+    .countdown-heading {
+        text-align: center;
+    }
+
+    .countdown-grid {
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .journey-timeline {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .timeline-content p {
+        font-size: 9px;
+    }
+
+    .about-layout {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 991px) {
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+    .journey-nav {
+        min-height: 62px;
+    }
+
+    .journey-brand {
+        font-size: 17px;
+    }
+
+    .journey-hero {
+        min-height: auto;
+        padding: 65px 0 52px;
+    }
+
+    .journey-hero > .container {
+        display: block;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 570px;
+    }
+
+    .hero-title {
+        font-size: clamp(31px, 8vw, 43px);
+    }
+
+    .hero-description {
+        max-width: 500px;
+        font-size: 13px;
+    }
+
+    .hero-decoration.cosmic-scene {
+        top: 45%;
+        left: -125px;
+        opacity: 0.3;
+        transform: translateY(-50%) scale(0.72);
+    }
+
+    .journey-countdown-section {
+        padding: 22px 0 28px;
+    }
+
+    .countdown-panel {
+        padding: 21px 15px;
+    }
+
+    .countdown-grid {
+        gap: 5px;
+    }
+
+    .countdown-box {
+        padding: 12px 4px;
+    }
+
+    .countdown-value {
+        font-size: clamp(22px, 6vw, 31px);
+    }
+
+    .countdown-unit {
+        font-size: 8px;
+    }
+
+    .countdown-separator {
+        font-size: 17px;
+    }
+
+    .journey-progress-section {
+        padding: 42px 0;
+    }
+
+    .progress-overview {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+        margin-bottom: 28px;
+    }
+
+    .progress-summary {
+        align-items: center;
+    }
+
+    .progress-number {
+        font-size: 31px;
+    }
+
+    .progress-caption {
+        max-width: none;
+        text-align: left;
+    }
+
+    .journey-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 13px;
+    }
+
+    .journey-timeline::before {
+        display: none;
+    }
+
+    .timeline-item {
+        padding: 13px 8px;
+        border: 1px solid var(--j-line);
+        border-radius: 13px;
+        background: var(--j-panel);
+    }
+
+    .timeline-marker {
+        margin-bottom: 9px;
+    }
+
+    .timeline-content p {
+        min-height: 0;
+        font-size: 10px;
+    }
+
+    .journey-about-section {
+        padding: 48px 0;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-visual-frame {
+        min-height: 230px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .about-content h2 {
+        font-size: 25px;
+    }
+
+    .about-content p {
+        font-size: 12px;
+    }
+
+    .journey-contact-section {
+        padding: 43px 0;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .journey-newsletter {
+        margin-top: 25px;
+        padding: 18px 14px;
+    }
+
+    .footer-content {
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        padding: 23px 0;
+        gap: 12px;
+    }
+
+    .footer-bottom {
+        min-height: 55px;
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+    .journey-hero {
+        padding: 52px 0 43px;
+    }
+
+    .journey-status {
+        font-size: 10px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .countdown-heading h2 {
+        font-size: 18px;
+    }
+
+    .countdown-grid {
+        gap: 3px;
+    }
+
+    .countdown-box {
+        padding: 10px 2px;
+    }
+
+    .countdown-value {
+        font-size: 22px;
+    }
+
+    .countdown-unit {
+        font-size: 7px;
+    }
+
+    .countdown-separator {
+        font-size: 14px;
+    }
+
+    .journey-timeline {
+        gap: 10px;
+    }
+
+    .timeline-content h3 {
+        font-size: 12px;
+    }
+
+    .timeline-content p {
+        font-size: 9px;
+    }
+
+    .timeline-status {
+        font-size: 7px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .hero-decoration.cosmic-scene {
+        left: -165px;
+        opacity: 0.23;
+        transform: translateY(-50%) scale(0.62);
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-two *,
+    .demo-two *::before,
+    .demo-two *::after,
+    .journey-background *,
+    .journey-background *::before,
+    .journey-background *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   FREZIVA - ELEMENT REVEAL ANIMATION
+========================================= */
+
+.demo-two .journey-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-two .journey-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Timeline stagger */
+
+.demo-two .timeline-item.journey-reveal {
+    transition-delay: var(--timeline-delay, 0ms);
+}
+
+/* Feature cards stagger */
+
+.demo-two .feature-card.journey-reveal:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.demo-two .feature-card.journey-reveal:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.demo-two .feature-card.journey-reveal:nth-child(4) {
+    transition-delay: 300ms;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-two .journey-reveal,
+    .demo-two .journey-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+
+/* =========================================
+   FREZIVA - COSMIC PORTAL LOADER
+========================================= */
+
+.cosmic-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(92, 73, 190, 0.18),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            #080b20,
+            #11132f 55%,
+            #090d24
+        );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.cosmic-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Universe */
+
+.cosmic-loader-universe {
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 34px;
+}
+
+/* Planet */
+
+.loader-planet {
+    position: relative;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    animation: cosmicPlanetFloat 4s ease-in-out infinite;
+}
+
+.loader-planet-glow {
+    position: absolute;
+    inset: -24px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(132, 111, 255, 0.55),
+        rgba(93, 120, 255, 0.15) 45%,
+        transparent 72%
+    );
+
+    filter: blur(8px);
+}
+
+.loader-planet-surface {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 32% 28%,
+            #d9d0ff,
+            #9182f5 28%,
+            #5148b5 58%,
+            #24265f 100%
+        );
+
+    box-shadow:
+        inset -9px -8px 16px rgba(7, 9, 35, 0.55),
+        inset 5px 5px 12px rgba(255, 255, 255, 0.35),
+        0 0 25px rgba(135, 115, 255, 0.45);
+}
+
+/* Orbit Rings */
+
+.loader-orbit {
+    position: absolute;
+
+    border: 1px solid rgba(174, 162, 255, 0.55);
+    border-radius: 50%;
+
+    transform: rotate(-30deg);
+}
+
+.loader-orbit-one {
+    width: 125px;
+    height: 125px;
+
+    animation: cosmicOrbit 8s linear infinite;
+}
+
+.loader-orbit-two {
+    width: 155px;
+    height: 155px;
+
+    border-color: rgba(111, 174, 255, 0.42);
+
+    transform: rotate(55deg) scaleY(0.55);
+
+    animation: cosmicOrbitReverse 11s linear infinite;
+}
+
+.loader-orbit-three {
+    width: 180px;
+    height: 180px;
+
+    border-color: rgba(192, 151, 255, 0.25);
+
+    transform: rotate(-55deg) scaleY(0.42);
+
+    animation: cosmicOrbit 15s linear infinite;
+}
+
+/* Particles */
+
+.loader-particle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #c9c0ff;
+
+    box-shadow: 0 0 12px #a99aff;
+
+    animation: cosmicParticlePulse 2s ease-in-out infinite;
+}
+
+.particle-one {
+    top: 19px;
+    left: 47px;
+}
+
+.particle-two {
+    right: 15px;
+    top: 75px;
+
+    animation-delay: 0.5s;
+}
+
+.particle-three {
+    bottom: 25px;
+    left: 32px;
+
+    animation-delay: 1s;
+}
+
+.particle-four {
+    right: 45px;
+    bottom: 8px;
+
+    animation-delay: 1.5s;
+}
+
+/* Brand */
+
+.cosmic-loader-brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 5px;
+
+    color: #f1edff;
+
+    text-shadow: 0 0 22px rgba(153, 130, 255, 0.4);
+}
+
+.cosmic-loader-brand span {
+    color: #a99aff;
+}
+
+/* Caption */
+
+.cosmic-loader-caption {
+    margin-top: 12px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: #b8b1df;
+}
+
+/* Progress */
+
+.cosmic-loader-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 210px;
+
+    margin-top: 30px;
+}
+
+.cosmic-loader-track {
+    flex: 1;
+
+    height: 3px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: rgba(180, 168, 255, 0.18);
+}
+
+.cosmic-loader-fill {
+    width: 0%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #8175ff,
+        #b9a6ff,
+        #79c8ff
+    );
+
+    box-shadow: 0 0 12px rgba(155, 137, 255, 0.8);
+
+    transition: width 0.35s ease;
+}
+
+.cosmic-loader-percent {
+    min-width: 32px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: #d4ccff;
+}
+
+/* Animations */
+
+@keyframes cosmicOrbit {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes cosmicOrbitReverse {
+    from {
+        rotate: 360deg;
+    }
+
+    to {
+        rotate: 0deg;
+    }
+}
+
+@keyframes cosmicPlanetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes cosmicParticlePulse {
+    0%, 100% {
+        opacity: 0.35;
+        scale: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.35;
+    }
+}
+
+/* Light Theme */
+
+[data-theme="light"] .cosmic-loader {
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(145, 125, 255, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #f4f5ff,
+            #e8edff 55%,
+            #f8f6ff
+        );
+}
+
+[data-theme="light"] .loader-orbit {
+    border-color: rgba(105, 105, 190, 0.42);
+}
+
+[data-theme="light"] .loader-orbit-two {
+    border-color: rgba(80, 145, 210, 0.4);
+}
+
+[data-theme="light"] .loader-orbit-three {
+    border-color: rgba(145, 115, 210, 0.3);
+}
+
+[data-theme="light"] .loader-particle {
+    background: #7771d9;
+    box-shadow: 0 0 12px rgba(119, 113, 217, 0.65);
+}
+
+[data-theme="light"] .cosmic-loader-brand {
+    color: #29264f;
+    text-shadow: 0 0 18px rgba(115, 100, 205, 0.2);
+}
+
+[data-theme="light"] .cosmic-loader-brand span {
+    color: #7668d9;
+}
+
+[data-theme="light"] .cosmic-loader-caption {
+    color: #66658e;
+}
+
+[data-theme="light"] .cosmic-loader-track {
+    background: rgba(100, 95, 170, 0.16);
+}
+
+[data-theme="light"] .cosmic-loader-percent {
+    color: #57538e;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .cosmic-loader-universe {
+        width: 165px;
+        height: 165px;
+    }
+
+    .cosmic-loader-brand {
+        font-size: 24px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .cosmic-loader *,
+    .cosmic-loader *::before,
+    .cosmic-loader *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .cosmic-loader,
+    .cosmic-loader-fill {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   FREZIVA - COSMIC PORTAL 2.0
+   CINEMATIC REALISTIC EDITION
+========================================= */
+
+/* =========================================
+   1. CINEMATIC SPACE BACKGROUND
+========================================= */
+
+.cosmic-loader {
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 43%,
+            rgba(74, 67, 160, 0.24),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 20% 75%,
+            rgba(35, 76, 145, 0.13),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #050817 0%,
+            #0b1029 48%,
+            #05091b 100%
+        );
+}
+
+/* Star Field */
+
+.cosmic-loader::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    opacity: 0.75;
+
+    background-image:
+        radial-gradient(1px 1px at 8% 16%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 22% 72%, #b8caff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 35% 28%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 48% 85%, #c9c4ff 99%, transparent),
+        radial-gradient(1px 1px at 63% 18%, #ffffff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 78% 52%, #a8bdff 99%, transparent),
+        radial-gradient(1px 1px at 91% 25%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 85% 88%, #d6d1ff 99%, transparent),
+        radial-gradient(1px 1px at 13% 91%, #ffffff 99%, transparent),
+        radial-gradient(1px 1px at 55% 48%, #ffffff 99%, transparent);
+
+    background-size: 100% 100%;
+
+    animation: cosmicStarsDrift 35s linear infinite;
+}
+
+/* Nebula Atmosphere */
+
+.cosmic-loader::after {
+    content: "";
+
+    position: absolute;
+    inset: -15%;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 48% 43%,
+            rgba(107, 79, 207, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 72% 62%,
+            rgba(53, 103, 194, 0.12),
+            transparent 36%
+        );
+
+    filter: blur(32px);
+
+    animation: cosmicNebulaBreath 9s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   2. PLANET REALISTIC LIGHTING
+========================================= */
+
+.loader-planet {
+    z-index: 3;
+
+    filter: drop-shadow(
+        0 0 22px rgba(112, 105, 255, 0.22)
+    );
+}
+
+.loader-planet-glow {
+    inset: -34px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(152, 132, 255, 0.38),
+            rgba(75, 113, 231, 0.17) 42%,
+            rgba(56, 82, 180, 0.05) 65%,
+            transparent 76%
+        );
+
+    filter: blur(13px);
+
+    animation: cosmicAtmosphere 5s ease-in-out infinite;
+}
+
+.loader-planet-surface {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 23%,
+            rgba(255, 255, 255, 0.95),
+            transparent 12%
+        ),
+        radial-gradient(
+            ellipse at 32% 30%,
+            #c8c3ff 0%,
+            #8277e8 23%,
+            #454a9e 53%,
+            #1b2358 82%,
+            #090e2d 100%
+        );
+
+    box-shadow:
+        inset -15px -11px 20px rgba(2, 6, 30, 0.78),
+        inset 6px 5px 12px rgba(255, 255, 255, 0.32),
+        0 0 28px rgba(128, 118, 255, 0.35);
+
+    position: relative;
+}
+
+/* Planet Surface Details */
+
+.loader-planet-surface::before {
+    content: "";
+
+    position: absolute;
+    inset: -20%;
+
+    border-radius: 50%;
+
+    background:
+        repeating-linear-gradient(
+            155deg,
+            transparent 0 9px,
+            rgba(216, 207, 255, 0.09) 10px,
+            transparent 13px
+        );
+
+    opacity: 0.55;
+
+    mix-blend-mode: screen;
+
+    animation: cosmicSurfaceFlow 18s linear infinite;
+}
+
+/* Atmospheric Rim */
+
+.loader-planet-surface::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.34),
+            transparent 27%,
+            transparent 72%,
+            rgba(4, 8, 35, 0.52)
+        );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   3. CINEMATIC ORBIT RINGS
+========================================= */
+
+.loader-orbit {
+    z-index: 2;
+
+    border-style: solid;
+
+    filter: drop-shadow(
+        0 0 5px rgba(152, 146, 255, 0.28)
+    );
+}
+
+.loader-orbit-one {
+    width: 135px;
+    height: 135px;
+
+    border-width: 1px;
+
+    border-color: rgba(193, 183, 255, 0.62);
+
+    box-shadow:
+        0 0 8px rgba(146, 132, 255, 0.08),
+        inset 0 0 8px rgba(146, 132, 255, 0.06);
+}
+
+.loader-orbit-two {
+    width: 160px;
+    height: 160px;
+
+    border-width: 1px;
+
+    border-color: rgba(107, 173, 255, 0.48);
+}
+
+.loader-orbit-three {
+    width: 185px;
+    height: 185px;
+
+    border-width: 1px;
+
+    border-color: rgba(192, 160, 255, 0.27);
+}
+
+/* Orbital Light Points */
+
+.loader-orbit-one::before,
+.loader-orbit-two::before,
+.loader-orbit-three::before {
+    content: "";
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #e2dcff;
+
+    box-shadow:
+        0 0 7px #c5b9ff,
+        0 0 15px rgba(155, 137, 255, 0.9);
+}
+
+.loader-orbit-one::before {
+    top: 18%;
+    right: 13%;
+}
+
+.loader-orbit-two::before {
+    bottom: 16%;
+    left: 12%;
+
+    background: #a5d7ff;
+
+    box-shadow:
+        0 0 8px #8acbff,
+        0 0 17px rgba(91, 165, 255, 0.8);
+}
+
+.loader-orbit-three::before {
+    top: 7%;
+    left: 34%;
+
+    width: 4px;
+    height: 4px;
+}
+
+/* =========================================
+   4. FLOATING COSMIC PARTICLES
+========================================= */
+
+.loader-particle {
+    width: 4px;
+    height: 4px;
+
+    background: #d9d4ff;
+
+    box-shadow:
+        0 0 6px #c6bdff,
+        0 0 14px rgba(139, 128, 255, 0.75);
+
+    animation:
+        cosmicParticlePulse 3s ease-in-out infinite,
+        cosmicParticleFloat 7s ease-in-out infinite;
+}
+
+.particle-two {
+    animation-delay: 0.5s, 1s;
+}
+
+.particle-three {
+    animation-delay: 1s, 2s;
+}
+
+.particle-four {
+    animation-delay: 1.5s, 3s;
+}
+
+/* =========================================
+   5. PREMIUM BRAND TYPOGRAPHY
+========================================= */
+
+.cosmic-loader-brand {
+    position: relative;
+    z-index: 4;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    letter-spacing: 6px;
+
+    color: #f4f1ff;
+
+    text-shadow:
+        0 0 12px rgba(197, 185, 255, 0.25),
+        0 0 28px rgba(137, 116, 255, 0.32);
+}
+
+.cosmic-loader-brand span {
+    color: #a99aff;
+
+    text-shadow:
+        0 0 12px rgba(169, 154, 255, 0.8);
+}
+
+/* =========================================
+   6. CAPTION
+========================================= */
+
+.cosmic-loader-caption {
+    position: relative;
+    z-index: 4;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 2.5px;
+
+    opacity: 0.85;
+}
+
+/* =========================================
+   7. PREMIUM PROGRESS BAR
+========================================= */
+
+.cosmic-loader-progress {
+    position: relative;
+    z-index: 4;
+
+    width: 230px;
+
+    margin-top: 32px;
+}
+
+.cosmic-loader-track {
+    height: 3px;
+
+    background: rgba(185, 178, 255, 0.13);
+
+    box-shadow:
+        0 0 8px rgba(117, 108, 255, 0.08);
+}
+
+.cosmic-loader-fill {
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6c68e8,
+            #b9a9ff,
+            #83d4ff
+        );
+
+    box-shadow:
+        0 0 8px rgba(155, 137, 255, 0.8),
+        0 0 18px rgba(110, 172, 255, 0.35);
+}
+
+.cosmic-loader-fill::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 35px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.9)
+    );
+
+    filter: blur(3px);
+}
+
+.cosmic-loader-percent {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   8. CINEMATIC ANIMATIONS
+========================================= */
+
+@keyframes cosmicStarsDrift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-12px, 8px, 0);
+    }
+}
+
+@keyframes cosmicNebulaBreath {
+    from {
+        opacity: 0.55;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes cosmicAtmosphere {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes cosmicSurfaceFlow {
+    from {
+        transform: rotate(0deg) translateX(-2%);
+    }
+
+    to {
+        transform: rotate(360deg) translateX(2%);
+    }
+}
+
+@keyframes cosmicParticleFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+/* =========================================
+   9. LIGHT THEME CINEMATIC EDITION
+========================================= */
+
+[data-theme="light"] .cosmic-loader {
+    background:
+        radial-gradient(
+            ellipse at 50% 42%,
+            rgba(133, 120, 231, 0.2),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 20% 75%,
+            rgba(98, 156, 225, 0.12),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #f3f4ff,
+            #e7eaff 50%,
+            #f8f5ff
+        );
+}
+
+[data-theme="light"] .cosmic-loader::before {
+    opacity: 0.38;
+
+    background-image:
+        radial-gradient(1px 1px at 8% 16%, #7771bd 99%, transparent),
+        radial-gradient(1px 1px at 22% 72%, #8d9dcc 99%, transparent),
+        radial-gradient(1.5px 1.5px at 35% 28%, #7771bd 99%, transparent),
+        radial-gradient(1px 1px at 48% 85%, #9d94cc 99%, transparent),
+        radial-gradient(1px 1px at 63% 18%, #7771bd 99%, transparent),
+        radial-gradient(1.5px 1.5px at 78% 52%, #8a9dcc 99%, transparent),
+        radial-gradient(1px 1px at 91% 25%, #7771bd 99%, transparent),
+        radial-gradient(1px 1px at 85% 88%, #9d94cc 99%, transparent),
+        radial-gradient(1px 1px at 13% 91%, #7771bd 99%, transparent),
+        radial-gradient(1px 1px at 55% 48%, #7771bd 99%, transparent);
+}
+
+[data-theme="light"] .cosmic-loader::after {
+    background:
+        radial-gradient(
+            ellipse at 48% 43%,
+            rgba(132, 114, 221, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 72% 62%,
+            rgba(93, 148, 215, 0.13),
+            transparent 36%
+        );
+}
+
+[data-theme="light"] .loader-planet-glow {
+    background: radial-gradient(
+        circle,
+        rgba(137, 122, 237, 0.4),
+        rgba(103, 147, 225, 0.15) 48%,
+        transparent 75%
+    );
+}
+
+[data-theme="light"] .loader-orbit-one {
+    border-color: rgba(103, 91, 183, 0.65);
+}
+
+[data-theme="light"] .loader-orbit-two {
+    border-color: rgba(83, 139, 203, 0.55);
+}
+
+[data-theme="light"] .loader-orbit-three {
+    border-color: rgba(133, 111, 193, 0.4);
+}
+
+[data-theme="light"] .loader-orbit-one::before,
+[data-theme="light"] .loader-orbit-three::before {
+    background: #7165c9;
+
+    box-shadow:
+        0 0 7px rgba(113, 101, 201, 0.7),
+        0 0 14px rgba(113, 101, 201, 0.4);
+}
+
+[data-theme="light"] .loader-particle {
+    background: #716acb;
+
+    box-shadow:
+        0 0 7px rgba(113, 106, 203, 0.7),
+        0 0 14px rgba(113, 106, 203, 0.4);
+}
+
+[data-theme="light"] .cosmic-loader-brand {
+    color: #29264f;
+
+    text-shadow:
+        0 0 15px rgba(112, 100, 196, 0.2);
+}
+
+[data-theme="light"] .cosmic-loader-caption {
+    color: #65618d;
+}
+
+[data-theme="light"] .cosmic-loader-track {
+    background: rgba(100, 95, 170, 0.16);
+}
+
+[data-theme="light"] .cosmic-loader-fill {
+    box-shadow:
+        0 0 8px rgba(116, 105, 204, 0.45);
+}
+
+/* =========================================
+   10. RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .cosmic-loader-universe {
+        transform: scale(0.9);
+        margin-bottom: 25px;
+    }
+
+    .cosmic-loader-brand {
+        font-size: 24px;
+        letter-spacing: 5px;
+    }
+
+    .cosmic-loader-progress {
+        width: 205px;
+    }
+
+}
+
+@media (max-height: 550px) {
+
+    .cosmic-loader {
+        justify-content: center;
+    }
+
+    .cosmic-loader-universe {
+        transform: scale(0.72);
+        margin-bottom: 5px;
+    }
+
+    .cosmic-loader-progress {
+        margin-top: 18px;
+    }
+
+}
+
+/* =========================================
+   11. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cosmic-loader::before,
+    .cosmic-loader::after,
+    .loader-planet,
+    .loader-planet-glow,
+    .loader-planet-surface::before,
+    .loader-orbit,
+    .loader-particle {
+        animation: none !important;
+    }
+
+}

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FREZIVA | Coming Soon</title>
+
+    <meta name="description"
+          content="A new experience is coming soon. Follow the progress and stay connected with FREZIVA.">
+
+    <meta name="theme-color" content="#080e1c">
+    <!-- Apply saved theme before stylesheets load -->
+<script>
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem("freziva-theme");
+
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            // Keep the default theme if localStorage is unavailable.
+        }
+    })();
+</script>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/demo-2.css">
+</head>
+
+<body class="demo-two">
+
+    
+    <!-- =====================================
+         FREZIVA - COSMIC PORTAL LOADER
+    ====================================== -->
+
+    <div class="cosmic-loader"
+         id="cosmicLoader"
+         role="status"
+         aria-live="polite"
+         aria-label="Loading">
+
+        <div class="cosmic-loader-universe">
+
+            <div class="loader-orbit loader-orbit-one"></div>
+            <div class="loader-orbit loader-orbit-two"></div>
+            <div class="loader-orbit loader-orbit-three"></div>
+
+            <div class="loader-planet">
+                <div class="loader-planet-glow"></div>
+                <div class="loader-planet-surface"></div>
+            </div>
+
+            <span class="loader-particle particle-one"></span>
+            <span class="loader-particle particle-two"></span>
+            <span class="loader-particle particle-three"></span>
+            <span class="loader-particle particle-four"></span>
+
+        </div>
+
+        <div class="cosmic-loader-brand">
+            FREZIVA<span>.</span>
+        </div>
+
+        <div class="cosmic-loader-caption"
+             data-fa="در حال کاوش در جهان"
+             data-en="EXPLORING THE UNIVERSE">
+            در حال کاوش در جهان
+        </div>
+
+        <div class="cosmic-loader-progress">
+
+            <div class="cosmic-loader-track">
+                <div class="cosmic-loader-fill"
+                     id="cosmicLoaderFill"></div>
+            </div>
+
+            <span class="cosmic-loader-percent"
+                  id="cosmicLoaderPercent">0%</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         COSMIC BACKGROUND
+    ====================================== -->
+
+    <div class="journey-background" aria-hidden="true">
+
+        <div class="journey-grid"></div>
+
+        <!-- Nebula layers -->
+        <div class="cosmic-nebula cosmic-nebula-one"></div>
+        <div class="cosmic-nebula cosmic-nebula-two"></div>
+        <div class="cosmic-nebula cosmic-nebula-three"></div>
+
+        <!-- Star fields -->
+        <div class="cosmic-stars cosmic-stars-one"></div>
+        <div class="cosmic-stars cosmic-stars-two"></div>
+        <div class="cosmic-stars cosmic-stars-three"></div>
+
+        <!-- Background glow -->
+        <div class="journey-glow journey-glow-one"></div>
+        <div class="journey-glow journey-glow-two"></div>
+
+        <!-- Distant orbital paths -->
+        <div class="journey-orbit journey-orbit-one"></div>
+        <div class="journey-orbit journey-orbit-two"></div>
+
+        <!-- Cosmic dust -->
+        <div class="cosmic-dust cosmic-dust-one"></div>
+        <div class="cosmic-dust cosmic-dust-two"></div>
+
+    </div>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="journey-header">
+
+        <div class="container">
+
+            <nav class="journey-nav">
+
+                <a href="#home"
+                   class="journey-brand"
+                   aria-label="FREZIVA Home">
+
+                    <span class="brand-symbol">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span>FREZIVA</span>
+
+                </a>
+
+
+                <div class="journey-header-actions">
+
+                    <button type="button"
+                            class="journey-icon-button"
+                            id="languageToggle"
+                            aria-label="Change language">
+
+                        <span id="languageLabel">EN</span>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="journey-icon-button"
+                            id="themeToggle"
+                            aria-label="Change theme">
+
+                        <i class="bi bi-sun" id="themeIcon"></i>
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="journey-hero" id="home">
+
+            <div class="container">
+
+
+                <!-- Hero Content -->
+
+                <div class="hero-content">
+
+                    <div class="journey-status">
+
+                        <span class="status-indicator"></span>
+
+                        <span
+                            data-fa="یک تجربه جدید در حال ساخته شدن است"
+                            data-en="A new experience is being built">
+
+                            یک تجربه جدید در حال ساخته شدن است
+
+                        </span>
+
+                    </div>
+
+
+                    <p class="hero-eyebrow"
+                       data-fa="به‌زودی"
+                       data-en="COMING SOON">
+
+                        به‌زودی
+
+                    </p>
+
+
+                    <h1 class="hero-title">
+
+                        <span
+                            data-fa="ما در حال ساختن"
+                            data-en="WE ARE BUILDING">
+
+                            ما در حال ساختن
+
+                        </span>
+
+                        <span class="hero-title-highlight"
+                              data-fa="چیزی فراتر هستیم."
+                              data-en="WHAT'S NEXT.">
+
+                            چیزی فراتر هستیم.
+
+                        </span>
+
+                    </h1>
+
+
+                    <p class="hero-description"
+                       data-fa="هر ایده بزرگ، با یک شروع متفاوت آغاز می‌شود. ما در حال آماده‌سازی تجربه‌ای تازه هستیم؛ چیزی که ارزش منتظر ماندن را دارد."
+                       data-en="Every great idea begins with a different kind of start. We're preparing a new experience — something worth waiting for.">
+
+                        هر ایده بزرگ، با یک شروع متفاوت آغاز می‌شود.
+                        ما در حال آماده‌سازی تجربه‌ای تازه هستیم؛
+                        چیزی که ارزش منتظر ماندن را دارد.
+
+                    </p>
+
+
+                    <a href="#countdown" class="journey-scroll-link">
+
+                        <span
+                            data-fa="مشاهده زمان رونمایی"
+                            data-en="VIEW THE COUNTDOWN">
+
+                            مشاهده زمان رونمایی
+
+                        </span>
+
+                        <i class="bi bi-arrow-down"></i>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     COSMIC PLANET
+                ====================================== -->
+
+                <div class="hero-decoration cosmic-scene"
+                     aria-hidden="true">
+
+
+                    <!-- Planet atmosphere -->
+
+                    <div class="planet-atmosphere"></div>
+
+
+                    <!-- Planet orbit system -->
+
+                    <div class="planet-orbit planet-orbit-one">
+                        <span class="orbit-satellite"></span>
+                    </div>
+
+                    <div class="planet-orbit planet-orbit-two">
+                        <span class="orbit-satellite"></span>
+                    </div>
+
+                    <div class="planet-orbit planet-orbit-three">
+                        <span class="orbit-satellite"></span>
+                    </div>
+
+
+                    <!-- Main planet -->
+
+                    <div class="hero-core cosmic-planet">
+
+                        <div class="planet-back-glow"></div>
+
+                        <div class="planet-sphere">
+
+                            <div class="planet-surface"></div>
+
+                            <div class="planet-clouds"></div>
+
+                            <div class="planet-highlight"></div>
+
+                            <div class="planet-shadow"></div>
+
+                        </div>
+
+                        <div class="planet-ring planet-ring-back"></div>
+
+                        <div class="planet-ring planet-ring-front"></div>
+
+                    </div>
+
+
+                    <!-- Floating particles -->
+
+                    <span class="cosmic-particle cosmic-particle-one"></span>
+                    <span class="cosmic-particle cosmic-particle-two"></span>
+                    <span class="cosmic-particle cosmic-particle-three"></span>
+                    <span class="cosmic-particle cosmic-particle-four"></span>
+                    <span class="cosmic-particle cosmic-particle-five"></span>
+
+
+                    <!-- Decorative connections -->
+
+                    <span class="decoration-line decoration-line-one"></span>
+                    <span class="decoration-line decoration-line-two"></span>
+
+                    <span class="decoration-dot decoration-dot-one"></span>
+                    <span class="decoration-dot decoration-dot-two"></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             COUNTDOWN
+        ====================================== -->
+
+        <section class="journey-countdown-section" id="countdown">
+
+            <div class="container">
+
+                <div class="countdown-panel">
+
+
+                    <div class="countdown-heading">
+
+                        <span class="section-kicker"
+                              data-fa="لحظه شروع"
+                              data-en="THE BIG MOMENT">
+
+                            لحظه شروع
+
+                        </span>
+
+
+                        <h2
+                            data-fa="تا رونمایی چقدر مانده؟"
+                            data-en="The Countdown Begins">
+
+                            تا رونمایی چقدر مانده؟
+
+                        </h2>
+
+
+                        <p
+                            data-fa="شمارش معکوس برای شروع تجربه‌ای متفاوت."
+                            data-en="Counting down to a whole new experience.">
+
+                            شمارش معکوس برای شروع تجربه‌ای متفاوت.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="countdown-grid">
+
+
+                        <div class="countdown-box">
+
+                            <span class="countdown-value" id="days">
+                                00
+                            </span>
+
+                            <span class="countdown-unit"
+                                  data-fa="روز"
+                                  data-en="DAYS">
+
+                                روز
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="countdown-separator">:</div>
+
+
+                        <div class="countdown-box">
+
+                            <span class="countdown-value" id="hours">
+                                00
+                            </span>
+
+                            <span class="countdown-unit"
+                                  data-fa="ساعت"
+                                  data-en="HOURS">
+
+                                ساعت
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="countdown-separator">:</div>
+
+
+                        <div class="countdown-box">
+
+                            <span class="countdown-value" id="minutes">
+                                00
+                            </span>
+
+                            <span class="countdown-unit"
+                                  data-fa="دقیقه"
+                                  data-en="MINUTES">
+
+                                دقیقه
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="countdown-separator">:</div>
+
+
+                        <div class="countdown-box">
+
+                            <span class="countdown-value" id="seconds">
+                                00
+                            </span>
+
+                            <span class="countdown-unit"
+                                  data-fa="ثانیه"
+                                  data-en="SECONDS">
+
+                                ثانیه
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="countdown-bottom-line"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROGRESS AND TIMELINE
+        ====================================== -->
+
+        <section class="journey-progress-section" id="progress">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-kicker"
+                          data-fa="مسیر ما"
+                          data-en="OUR JOURNEY">
+
+                        مسیر ما
+
+                    </span>
+
+
+                    <h2
+                        data-fa="وضعیت پیشرفت پروژه"
+                        data-en="Project Progress">
+
+                        وضعیت پیشرفت پروژه
+
+                    </h2>
+
+
+                    <p
+                        data-fa="مراحل آماده‌سازی تا روز رونمایی"
+                        data-en="The key stages leading up to launch">
+
+                        مراحل آماده‌سازی تا روز رونمایی
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Progress Overview -->
+
+                <div class="progress-overview">
+
+
+                    <div class="progress-summary">
+
+                        <div class="progress-number-wrap">
+
+                            <span class="progress-label"
+                                  data-fa="میزان پیشرفت پروژه"
+                                  data-en="PROJECT COMPLETION">
+
+                                میزان پیشرفت پروژه
+
+                            </span>
+
+
+                            <div class="progress-number">
+
+                                <span id="progressPercentage">68</span>
+
+                                <span class="percent-sign">%</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="progress-caption"
+                              data-fa="ما به شروع نزدیک‌تر می‌شویم"
+                              data-en="We're getting closer to launch">
+
+                            ما به شروع نزدیک‌تر می‌شویم
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="progress-visual">
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" style="width: 68%">
+
+                                <span class="progress-fill-glow"></span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-scale">
+
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Timeline -->
+
+                <div class="journey-timeline">
+
+
+                    <div class="timeline-item completed">
+
+                        <div class="timeline-marker">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-step">01</span>
+
+                            <h3 data-fa="برنامه‌ریزی"
+                                data-en="Planning">
+
+                                برنامه‌ریزی
+
+                            </h3>
+
+                            <p
+                                data-fa="ایده‌پردازی و تعیین مسیر پروژه"
+                                data-en="Research, ideas and project direction">
+
+                                ایده‌پردازی و تعیین مسیر پروژه
+
+                            </p>
+
+                            <span class="timeline-status"
+                                  data-fa="تکمیل شده"
+                                  data-en="COMPLETED">
+
+                                تکمیل شده
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-item completed">
+
+                        <div class="timeline-marker">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-step">02</span>
+
+                            <h3 data-fa="طراحی"
+                                data-en="Design">
+
+                                طراحی
+
+                            </h3>
+
+                            <p
+                                data-fa="شکل‌گیری هویت بصری و تجربه کاربری"
+                                data-en="Visual identity and user experience">
+
+                                شکل‌گیری هویت بصری و تجربه کاربری
+
+                            </p>
+
+                            <span class="timeline-status"
+                                  data-fa="تکمیل شده"
+                                  data-en="COMPLETED">
+
+                                تکمیل شده
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-item active">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-step">03</span>
+
+                            <h3 data-fa="توسعه"
+                                data-en="Development">
+
+                                توسعه
+
+                            </h3>
+
+                            <p
+                                data-fa="تبدیل ایده‌ها به یک تجربه واقعی"
+                                data-en="Turning ideas into a real experience">
+
+                                تبدیل ایده‌ها به یک تجربه واقعی
+
+                            </p>
+
+                            <span class="timeline-status"
+                                  data-fa="در حال انجام"
+                                  data-en="IN PROGRESS">
+
+                                در حال انجام
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-item upcoming">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-step">04</span>
+
+                            <h3 data-fa="بررسی نهایی"
+                                data-en="Final Review">
+
+                                بررسی نهایی
+
+                            </h3>
+
+                            <p
+                                data-fa="آزمایش و آماده‌سازی جزئیات نهایی"
+                                data-en="Testing and final refinements">
+
+                                آزمایش و آماده‌سازی جزئیات نهایی
+
+                            </p>
+
+                            <span class="timeline-status"
+                                  data-fa="به‌زودی"
+                                  data-en="UPCOMING">
+
+                                به‌زودی
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-item upcoming">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <span class="timeline-step">05</span>
+
+                            <h3 data-fa="شروع رسمی"
+                                data-en="Launch">
+
+                                شروع رسمی
+
+                            </h3>
+
+                            <p
+                                data-fa="آغاز یک مسیر تازه"
+                                data-en="The beginning of something new">
+
+                                آغاز یک مسیر تازه
+
+                            </p>
+
+                            <span class="timeline-status"
+                                  data-fa="در انتظار"
+                                  data-en="WAITING">
+
+                                در انتظار
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ABOUT
+        ====================================== -->
+
+        <section class="journey-about-section" id="about">
+
+            <div class="container">
+
+                <div class="about-layout">
+
+
+                    <div class="about-content">
+
+                        <span class="section-kicker"
+                              data-fa="درباره ما"
+                              data-en="ABOUT US">
+
+                            درباره ما
+
+                        </span>
+
+
+                        <h2
+                            data-fa="ما در حال ساختن آینده‌ای متفاوت هستیم."
+                            data-en="We're Building What’s Next.">
+
+                            ما در حال ساختن آینده‌ای متفاوت هستیم.
+
+                        </h2>
+
+
+                        <p
+                            data-fa="ما باور داریم تجربه‌های ماندگار از ترکیب ایده‌های جسورانه، طراحی دقیق و توجه به جزئیات ساخته می‌شوند. هدف ما خلق چیزی است که فراتر از انتظار باشد."
+                            data-en="We believe meaningful experiences are built through bold ideas, thoughtful design and attention to detail. Our goal is to create something beyond expectations.">
+
+                            ما باور داریم تجربه‌های ماندگار از ترکیب
+                            ایده‌های جسورانه، طراحی دقیق و توجه به جزئیات
+                            ساخته می‌شوند. هدف ما خلق چیزی است که فراتر
+                            از انتظار باشد.
+
+                        </p>
+
+
+                        <a href="#contact" class="journey-text-link">
+
+                            <span
+                                data-fa="با ما در ارتباط باشید"
+                                data-en="GET IN TOUCH">
+
+                                با ما در ارتباط باشید
+
+                            </span>
+
+                            <i class="bi bi-arrow-up-left"></i>
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+
+        <section class="journey-contact-section" id="contact">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-kicker"
+                          data-fa="در ارتباط باشیم"
+                          data-en="STAY CONNECTED">
+
+                        در ارتباط باشیم
+
+                    </span>
+
+
+                    <h2
+                        data-fa="بیایید در ارتباط بمانیم."
+                        data-en="Let's Stay Connected.">
+
+                        بیایید در ارتباط بمانیم.
+
+                    </h2>
+
+
+                    <p
+                        data-fa="برای دریافت اخبار و اطلاع از آخرین مراحل پروژه، با ما همراه باشید."
+                        data-en="Stay in touch and follow the latest updates on our journey.">
+
+                        برای دریافت اخبار و اطلاع از آخرین مراحل پروژه،
+                        با ما همراه باشید.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Contact Cards -->
+
+                <div class="contact-grid">
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+
+                        <div class="contact-details">
+
+                            <span data-fa="ایمیل" data-en="EMAIL">
+                                ایمیل
+                            </span>
+
+                            <a href="mailto:hello@example.com">
+                                hello@example.com
+                            </a>
+
+                        </div>
+
+
+                        <button type="button"
+                                class="copy-btn"
+                                data-copy="hello@example.com"
+                                aria-label="Copy email">
+
+                            <i class="bi bi-copy"></i>
+
+                        </button>
+
+
+                        <span class="copy-feedback"
+                              data-fa="کپی شد"
+                              data-en="Copied">
+
+                            کپی شد
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+
+
+                        <div class="contact-details">
+
+                            <span data-fa="تلفن" data-en="PHONE">
+                                تلفن
+                            </span>
+
+                            <a href="tel:+10000000000">
+                                +1 000 000 0000
+                            </a>
+
+                        </div>
+
+
+                        <button type="button"
+                                class="copy-btn"
+                                data-copy="+10000000000"
+                                aria-label="Copy phone number">
+
+                            <i class="bi bi-copy"></i>
+
+                        </button>
+
+
+                        <span class="copy-feedback"
+                              data-fa="کپی شد"
+                              data-en="Copied">
+
+                            کپی شد
+
+                        </span>
+
+                    </div>
+
+                    <!-- Address Card -->
+<div class="contact-item">
+
+    <div class="contact-icon">
+        <i class="bi bi-geo-alt"></i>
+    </div>
+
+    <div class="contact-details">
+
+        <span
+            data-fa="آدرس ما"
+            data-en="Our Address"
+        >
+            آدرس ما
+        </span>
+
+        <a
+            href="https://www.google.com/maps/search/?api=1&query=No.12%2C+Sample+Street%2C+Tehran%2C+Iran"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-fa="تهران، خیابان نمونه، پلاک ۱۲"
+            data-en="No. 12, Sample Street, Tehran, Iran"
+        >
+            تهران، خیابان نمونه، پلاک ۱۲
+        </a>
+
+    </div>
+
+    <button
+        type="button"
+        class="copy-btn"
+        data-copy-fa="تهران، خیابان نمونه، پلاک ۱۲"
+        data-copy-en="No. 12, Sample Street, Tehran, Iran"
+        data-copy="تهران، خیابان نمونه، پلاک ۱۲"
+        title="کپی"
+        aria-label="کپی آدرس"
+    >
+        <i class="bi bi-clipboard"></i>
+    </button>
+
+    <span
+        class="copy-feedback"
+        data-fa="کپی شد"
+        data-en="Copied"
+        aria-live="polite"
+    ></span>
+
+</div>
+
+
+                </div>
+
+
+
+                <!-- Newsletter -->
+
+                <div class="journey-newsletter">
+
+
+                    <div class="newsletter-heading">
+
+                        <h3
+                            data-fa="از اخبار ما باخبر شوید"
+                            data-en="Get the Latest Updates">
+
+                            از اخبار ما باخبر شوید
+
+                        </h3>
+
+
+                        <p
+                            data-fa="ایمیل خود را وارد کنید تا از شروع رسمی مطلع شوید."
+                            data-en="Leave your email and be the first to know when we launch.">
+
+                            ایمیل خود را وارد کنید تا از شروع رسمی مطلع شوید.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <form class="newsletter-form"
+                          id="newsletterForm"
+                          action="subscribe.php"
+                          method="POST">
+
+
+                        <input type="email"
+                               id="newsletterEmail"
+                               name="email"
+                               placeholder="آدرس ایمیل شما"
+                               data-placeholder-fa="آدرس ایمیل شما"
+                               data-placeholder-en="Your email address"
+                               required>
+
+
+                        <button type="submit" aria-label="Subscribe">
+
+                            <span data-fa="عضویت"
+                                  data-en="SUBSCRIBE">
+
+                                عضویت
+
+                            </span>
+
+                            <i class="bi bi-arrow-left"></i>
+
+                        </button>
+
+
+                    </form>
+
+
+                    <p class="form-message"
+                       id="formMessage"
+                       aria-live="polite"></p>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="journey-footer">
+
+        <div class="container">
+
+
+            <div class="footer-content">
+
+
+                <a href="#home"
+                   class="journey-brand footer-brand">
+
+                    <span class="brand-symbol">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span>FREZIVA</span>
+
+                </a>
+
+
+                <p
+                    data-fa="چیزهای بزرگ به زمان نیاز دارند."
+                    data-en="Great things take time.">
+
+                    چیزهای بزرگ به زمان نیاز دارند.
+
+                </p>
+
+
+                <div class="footer-socials">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="footer-bottom">
+
+
+                <span>
+
+                    © <span id="currentYear"></span> FREZIVA.
+
+                    <span
+                        data-fa="تمام حقوق محفوظ است."
+                        data-en="All rights reserved.">
+
+                        تمام حقوق محفوظ است.
+
+                    </span>
+
+                </span>
+
+
+                <a href="#home" class="back-to-top">
+
+                    <span
+                        data-fa="بازگشت به بالا"
+                        data-en="BACK TO TOP">
+
+                        بازگشت به بالا
+
+                    </span>
+
+                    <i class="bi bi-arrow-up"></i>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/typography.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/demo-2.js"></script>
+
+
+</body>
+</html>

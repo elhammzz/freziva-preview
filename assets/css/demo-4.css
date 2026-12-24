@@ -1,0 +1,2818 @@
+
+/* =========================================================
+   FREZIVA - DEMO 04
+   ROSE SPARKLE
+   Elegant | Pearl | Glitter | Compact
+========================================================= */
+
+/* 01. THEME VARIABLES
+========================================================= */
+
+.demo-four {
+    --rose-bg: #260D1B;
+    --rose-bg-secondary: #351224;
+    --rose-text: #FFF2F7;
+    --rose-text-soft: #D9B9C8;
+    --rose-muted: #B993A7;
+    --rose-accent: #E9A6C1;
+    --rose-gold: #D8A68F;
+    --rose-pearl: #FFF4F8;
+    --rose-border: rgba(232, 174, 199, 0.25);
+    --rose-glass: rgba(255, 226, 239, 0.065);
+    --rose-glass-hover: rgba(255, 226, 239, 0.11);
+    --rose-shadow: 0 18px 55px rgba(10, 0, 7, 0.22);
+    --rose-glow: 0 0 25px rgba(231, 151, 187, 0.16);
+    --rose-radius: 18px;
+    --rose-transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--rose-text);
+    background: var(--rose-bg);
+    isolation: isolate;
+}
+
+html[data-theme="light"] .demo-four {
+    --rose-bg: #F9EDF2;
+    --rose-bg-secondary: #F3DFE8;
+    --rose-text: #542B40;
+    --rose-text-soft: #80586C;
+    --rose-muted: #A17C90;
+    --rose-accent: #C77D9D;
+    --rose-gold: #BD927D;
+    --rose-pearl: #FFFFFF;
+    --rose-border: rgba(177, 111, 143, 0.23);
+    --rose-glass: rgba(255, 255, 255, 0.48);
+    --rose-glass-hover: rgba(255, 255, 255, 0.78);
+    --rose-shadow: 0 18px 55px rgba(115, 62, 88, 0.09);
+    --rose-glow: 0 0 25px rgba(205, 133, 165, 0.16);
+}
+
+
+/* 02. GLOBAL BACKGROUND
+========================================================= */
+
+.demo-four::before,
+.demo-four::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.demo-four::before {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(205, 105, 151, 0.13), transparent 48%),
+        radial-gradient(ellipse at 8% 55%, rgba(175, 85, 130, 0.09), transparent 42%),
+        radial-gradient(ellipse at 92% 80%, rgba(220, 166, 169, 0.07), transparent 42%),
+        linear-gradient(145deg, var(--rose-bg-secondary), var(--rose-bg) 65%);
+}
+
+.demo-four::after {
+    opacity: 0.62;
+    background-image:
+        radial-gradient(circle, rgba(255, 228, 241, 0.95) 0.7px, transparent 1.4px),
+        radial-gradient(circle, rgba(232, 174, 199, 0.8) 0.8px, transparent 1.6px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.65) 0.6px, transparent 1.3px),
+        radial-gradient(circle, rgba(220, 173, 192, 0.65) 0.9px, transparent 1.8px);
+    background-size: 83px 91px, 127px 139px, 61px 73px, 173px 157px;
+    background-position: 0 0, 34px 52px, 18px 27px, 81px 19px;
+    animation: roseGlitterDrift 38s linear infinite;
+}
+
+html[data-theme="light"] .demo-four::before {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(221, 153, 180, 0.23), transparent 48%),
+        radial-gradient(ellipse at 8% 55%, rgba(213, 155, 182, 0.13), transparent 42%),
+        radial-gradient(ellipse at 92% 80%, rgba(215, 184, 176, 0.13), transparent 42%),
+        linear-gradient(145deg, var(--rose-bg-secondary), var(--rose-bg) 65%);
+}
+
+
+html[data-theme="light"] .demo-four::after {
+    opacity: 0.9;
+    background-image:
+        radial-gradient(circle, rgba(169, 91, 125, 0.85) 0.9px, transparent 1.8px),
+        radial-gradient(circle, rgba(205, 139, 157, 0.95) 1.1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 1) 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(174, 119, 132, 0.7) 0.8px, transparent 1.7px),
+        radial-gradient(circle, rgba(217, 164, 144, 0.9) 1px, transparent 1.9px);
+
+    background-size:
+        83px 91px,
+        127px 139px,
+        61px 73px,
+        173px 157px,
+        109px 121px;
+
+    background-position:
+        0 0,
+        34px 52px,
+        18px 27px,
+        81px 19px,
+        45px 67px;
+}
+
+
+
+/* 03. BASE
+========================================================= */
+
+.demo-four *,
+.demo-four *::before,
+.demo-four *::after {
+    box-sizing: border-box;
+}
+
+.demo-four a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.demo-four button,
+.demo-four input {
+    font: inherit;
+}
+
+.demo-four button:focus-visible,
+.demo-four a:focus-visible,
+.demo-four input:focus-visible {
+    outline: 2px solid var(--rose-accent);
+    outline-offset: 4px;
+}
+
+.demo-four .rose-container {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+
+/* 04. HEADER
+========================================================= */
+
+.rose-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding: 19px 0 12px;
+}
+
+.rose-header__inner {
+    width: min(1120px, calc(100% - 48px));
+    min-height: 48px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.rose-header__language {
+    justify-self: start;
+}
+
+.rose-header__theme {
+    justify-self: end;
+}
+
+.rose-logo,
+.rose-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose-pearl);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    transition: var(--rose-transition);
+}
+
+.rose-logo {
+    position: relative;
+}
+
+.rose-logo::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 25px;
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    transition: var(--rose-transition);
+}
+
+.rose-logo:hover,
+.rose-footer__logo:hover {
+    color: var(--rose-accent);
+    text-shadow: 0 0 22px rgba(232, 166, 193, 0.45);
+}
+
+.rose-logo:hover::after {
+    width: 48px;
+}
+
+.rose-language-toggle,
+.rose-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rose-border);
+    color: var(--rose-text);
+    background: var(--rose-glass);
+    cursor: pointer;
+    transition: var(--rose-transition);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.rose-language-toggle {
+    width: 48px;
+    height: 38px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.rose-theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.rose-theme-toggle #themeIcon {
+    font-size: 17px;
+}
+
+.rose-language-toggle:hover,
+.rose-theme-toggle:hover {
+    border-color: var(--rose-gold);
+    background: var(--rose-glass-hover);
+    box-shadow: var(--rose-glow);
+}
+
+.rose-theme-toggle:hover {
+    transform: rotate(12deg);
+}
+
+
+/* 05. HERO
+========================================================= */
+
+.rose-hero {
+    position: relative;
+    min-height: min(650px, calc(100svh - 80px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px 75px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.rose-hero__content {
+    position: relative;
+    z-index: 3;
+    width: min(760px, 100%);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: roseHeroEnter 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rose-hero__eyebrow {
+    position: relative;
+    margin-bottom: 25px;
+    color: var(--rose-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.rose-hero__eyebrow::before,
+.rose-hero__eyebrow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold));
+    opacity: 0.8;
+}
+
+.rose-hero__eyebrow::before {
+    right: calc(100% + 15px);
+}
+
+.rose-hero__eyebrow::after {
+    left: calc(100% + 15px);
+    transform: rotate(180deg);
+}
+
+.rose-hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 0 0 21px;
+    color: var(--rose-text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(43px, 6.2vw, 76px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+
+.rose-hero__title-line {
+    display: block;
+    background: linear-gradient(
+        115deg,
+        var(--rose-pearl) 5%,
+        var(--rose-accent) 48%,
+        var(--rose-gold) 72%,
+        var(--rose-pearl) 95%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: roseTitleShimmer 8s ease-in-out infinite;
+}
+
+html[data-theme="light"] .rose-hero__title-line {
+    background: linear-gradient(
+        115deg,
+        #63364C 5%,
+        #BD7194 48%,
+        #B18A75 72%,
+        #63364C 95%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.rose-hero__description {
+    max-width: 510px;
+    margin: 0 0 32px;
+    color: var(--rose-text-soft);
+    font-size: 14px;
+    line-height: 2;
+    opacity: 0.92;
+}
+
+
+/* 06. PEARL BUTTON
+========================================================= */
+
+
+.rose-button {
+    position: relative;
+    isolation: isolate;
+    min-width: 158px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 29px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--rose-transition);
+}
+
+
+.rose-button--pearl {
+    border: 1px solid rgba(218, 166, 143, 0.9);
+
+    color: #4A142D;
+
+    background: linear-gradient(
+        125deg,
+        #FFF9FC 0%,
+        #F6E3EB 35%,
+        #FFFFFF 55%,
+        #EBD2DF 100%
+    );
+
+    box-shadow:
+        0 7px 24px rgba(13, 0, 8, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(182, 117, 147, 0.15);
+}
+
+/* Keep Button Text Clearly Visible */
+.demo-four .rose-button--pearl span {
+    color: #4A142D !important;
+    -webkit-text-fill-color: #4A142D;
+    opacity: 1;
+}
+
+
+
+.rose-button--pearl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.85) 48%,
+        transparent 72%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.8s ease;
+}
+
+.rose-button--pearl:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 12px 32px rgba(13, 0, 8, 0.22),
+        0 0 22px rgba(232, 174, 199, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.rose-button--pearl:hover::before {
+    transform: translateX(130%);
+}
+
+.rose-button--pearl:active {
+    transform: translateY(-1px);
+}
+
+
+/* 07. HERO PARTICLES
+========================================================= */
+
+.rose-hero__particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.rose-hero__particles::before,
+.rose-hero__particles::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    pointer-events: none;
+}
+
+.rose-hero__particles::before {
+    opacity: 0.65;
+    background-image:
+        radial-gradient(circle, rgba(255, 237, 246, 0.9) 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(232, 166, 193, 0.85) 1.2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.65) 0.8px, transparent 1.7px);
+    background-size: 105px 113px, 157px 169px, 73px 89px;
+    background-position: 13px 21px, 65px 77px, 32px 42px;
+    animation: roseParticleFloat 25s ease-in-out infinite;
+}
+
+.rose-hero__particles::after {
+    opacity: 0.55;
+    background-image:
+        radial-gradient(circle, rgba(255, 247, 251, 0.95) 1.4px, transparent 2.4px),
+        radial-gradient(circle, rgba(214, 166, 143, 0.8) 1px, transparent 2px);
+    background-size: 213px 197px, 263px 241px;
+    background-position: 80px 36px, 140px 110px;
+    animation: roseParticleTwinkle 5s ease-in-out infinite alternate;
+}
+
+.rose-pearl-particle {
+    display: block;
+    will-change: transform, opacity;
+}
+
+
+/* 08. SECTION COMMON
+========================================================= */
+
+.rose-section {
+    position: relative;
+    z-index: 2;
+    width: min(1000px, calc(100% - 48px));
+    margin-inline: auto;
+    padding: 42px 0;
+}
+
+.rose-section__intro {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.rose-section__heading {
+    margin: 0 0 12px;
+    color: var(--rose-text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 500;
+    text-align: center;
+}
+
+.rose-section__heading--small {
+    font-size: 25px;
+}
+
+.rose-section__description {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--rose-text-soft);
+    font-size: 13px;
+    line-height: 2;
+    text-align: center;
+}
+
+
+/* 09. COUNTDOWN
+========================================================= */
+.rose-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 780px;
+    margin: 0 auto;
+    direction: ltr;
+}
+
+.rose-countdown__item {
+    position: relative;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    isolation: isolate;
+    overflow: visible;
+    transition: transform 0.4s ease;
+    direction: ltr;
+    animation: pearlRingTwinkle 4.8s ease-in-out infinite;
+}
+
+/* Pearl Ring */
+.rose-countdown__item::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle at 32% 25%,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 231, 241, 0.5) 35%,
+            rgba(222, 167, 190, 0.12) 68%,
+            transparent 72%
+        );
+    border: 1px solid rgba(226, 180, 197, 0.75);
+    box-shadow:
+        0 0 12px rgba(226, 180, 197, 0.25),
+        0 0 28px rgba(226, 180, 197, 0.12),
+        inset 0 0 14px rgba(255, 255, 255, 0.65);
+    transition: all 0.4s ease;
+}
+
+/* Inner Pearl Highlight */
+
+.rose-countdown__item::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+        inset 0 0 12px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    animation: pearlInnerShimmer 3.6s ease-in-out infinite;
+}
+
+/* Light Theme Inner Pearl Ring */
+html[data-theme="light"] .demo-four .rose-countdown__item::after {
+    border: 1px solid rgba(160, 91, 119, 0.65);
+    box-shadow:
+        inset 0 0 8px rgba(190, 126, 151, 0.2),
+        0 0 5px rgba(190, 126, 151, 0.18);
+}
+
+
+.rose-countdown__item:hover {
+    transform: translateY(-5px);
+}
+
+.rose-countdown__item:hover::before {
+    box-shadow:
+        0 0 16px rgba(226, 180, 197, 0.55),
+        0 0 38px rgba(226, 180, 197, 0.3),
+        inset 0 0 18px rgba(255, 255, 255, 0.85);
+    border-color: var(--rose-gold);
+}
+
+/* Countdown Numbers */
+.rose-countdown__number {
+    position: relative;
+    color: #FFF5FA;
+    font-family: "Inter", sans-serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-shadow:
+        0 0 10px rgba(255, 220, 237, 0.35),
+        0 0 22px rgba(218, 166, 190, 0.2);
+    transition: color 0.3s ease;
+}
+
+/* Countdown Labels */
+.rose-countdown__label {
+    color: var(--rose-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(218, 166, 190, 0.2);
+}
+
+/* Dark Theme */
+html[data-theme="dark"] .demo-four .rose-countdown__item::before {
+    background:
+        radial-gradient(
+            circle at 32% 25%,
+            rgba(255, 245, 250, 0.2),
+            rgba(197, 115, 151, 0.13) 45%,
+            rgba(87, 25, 53, 0.2) 75%,
+            transparent 78%
+        );
+    border-color: rgba(224, 164, 190, 0.65);
+    box-shadow:
+        0 0 14px rgba(218, 143, 176, 0.22),
+        0 0 30px rgba(218, 143, 176, 0.12),
+        inset 0 0 16px rgba(255, 220, 237, 0.12);
+}
+
+/* Light Theme */
+html[data-theme="light"] .demo-four .rose-countdown__item::before {
+    background:
+        radial-gradient(
+            circle at 32% 25%,
+            #FFFFFF,
+            #FFF0F6 42%,
+            #EBCBD9 78%,
+            #DDB4C6 100%
+        );
+    border-color: rgba(190, 126, 151, 0.7);
+    box-shadow:
+        0 0 14px rgba(190, 126, 151, 0.25),
+        0 0 30px rgba(190, 126, 151, 0.12),
+        inset 0 0 16px rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .demo-four .rose-countdown__number {
+    color: #71334F;
+    text-shadow:
+        0 0 8px rgba(190, 126, 151, 0.2);
+}
+
+html[data-theme="light"] .demo-four .rose-countdown__label {
+    color: #94647A;
+}
+
+/* Responsive Layout */
+@media (max-width: 700px) {
+    .rose-countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 18px;
+        max-width: 390px;
+    }
+
+    .rose-countdown__item {
+        min-height: 135px;
+    }
+
+    .rose-countdown__item::before {
+        width: 104px;
+        height: 104px;
+    }
+
+    .rose-countdown__item::after {
+        width: 82px;
+        height: 82px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rose-countdown__item,
+    .rose-countdown__item::before {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   PEARL MAGIC - NUMBER FLIP & GLOW
+========================================= */
+
+.rose-countdown__number {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.rose-countdown__number.rose-number-changing {
+    animation: pearlNumberFlip 420ms ease-out;
+}
+
+/* Number Transition */
+@keyframes pearlNumberFlip {
+    0% {
+        opacity: 0.35;
+        transform: translateY(8px) scale(0.82);
+        filter: brightness(1);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.12);
+        filter: brightness(1.65)
+            drop-shadow(0 0 9px rgba(232, 174, 199, 0.85));
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1)
+            drop-shadow(0 0 2px rgba(232, 174, 199, 0.25));
+    }
+}
+
+/* Light Theme Glow */
+html[data-theme="light"] .demo-four
+.rose-countdown__number.rose-number-changing {
+    animation-name: pearlNumberFlipLight;
+}
+
+@keyframes pearlNumberFlipLight {
+    0% {
+        opacity: 0.35;
+        transform: translateY(8px) scale(0.82);
+        filter: brightness(1);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.12);
+        filter: brightness(1.3)
+            drop-shadow(0 0 9px rgba(190, 91, 130, 0.7));
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .rose-countdown__number.rose-number-changing {
+        animation: none !important;
+    }
+}
+
+
+
+/* =========================================
+   PEARL MAGIC - COUNTDOWN SPARKLES
+========================================= */
+
+/* Soft Pearl Ring Glow */
+@keyframes pearlRingTwinkle {
+    0%, 100% {
+        filter: brightness(1);
+        opacity: 0.85;
+    }
+
+    45% {
+        filter: brightness(1.35);
+        opacity: 1;
+    }
+
+    60% {
+        filter: brightness(1.08);
+        opacity: 0.92;
+    }
+}
+
+/* Inner Ring Shimmer */
+@keyframes pearlInnerShimmer {
+    0%, 100% {
+        opacity: 0.35;
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        filter: brightness(1.5);
+    }
+}
+
+/* Staggered Sparkle Timing */
+.rose-countdown__item:nth-child(2)::before {
+    animation-delay: 1.1s;
+}
+
+.rose-countdown__item:nth-child(3)::before {
+    animation-delay: 2.2s;
+}
+
+.rose-countdown__item:nth-child(4)::before {
+    animation-delay: 3.3s;
+}
+
+.rose-countdown__item:nth-child(2)::after {
+    animation-delay: 0.8s;
+}
+
+.rose-countdown__item:nth-child(3)::after {
+    animation-delay: 1.6s;
+}
+
+.rose-countdown__item:nth-child(4)::after {
+    animation-delay: 2.4s;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .rose-countdown__item::before,
+    .rose-countdown__item::after {
+        animation: none !important;
+    }
+}
+
+
+
+/* 10. ABOUT
+========================================================= */
+
+.rose-about {
+    max-width: 760px;
+    text-align: center;
+}
+
+.rose-about__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 17px;
+    color: var(--rose-gold);
+    font-size: 15px;
+}
+
+.rose-about__ornament span {
+    width: 35px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold));
+}
+
+.rose-about__ornament span:last-child {
+    transform: rotate(180deg);
+}
+
+
+/* 11. SOCIAL
+========================================================= */
+
+.rose-social-section {
+    padding-top: 24px;
+    padding-bottom: 35px;
+}
+
+.rose-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.rose-social__link {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rose-border);
+    border-radius: 50%;
+    color: var(--rose-text-soft);
+    background: var(--rose-glass);
+    font-size: 16px;
+    transition: var(--rose-transition);
+}
+
+.rose-social__link:hover {
+    transform: translateY(-4px);
+    color: var(--rose-text);
+    border-color: var(--rose-gold);
+    background: var(--rose-glass-hover);
+    box-shadow: var(--rose-glow);
+}
+
+
+
+/* =========================================================
+   12. CONTACT - PEARL FLOATING ORBS
+========================================================= */
+
+.demo-four .rose-contact-section {
+    padding-top: 30px;
+}
+
+.demo-four .rose-contact-grid--pearls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 760px;
+    margin: 28px auto 0;
+    direction: ltr;
+}
+
+.demo-four .rose-pearl-contact {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 10px 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    direction: rtl;
+    position: relative;
+    transition: transform 450ms ease;
+}
+
+.demo-four .rose-pearl-contact:hover {
+    transform: translateY(-5px);
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Pearl Orb */
+
+.demo-four .rose-contact-orb {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 19px;
+    border-radius: 50%;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 30% 23%,
+            #ffffff 0%,
+            #fff1f7 13%,
+            #edc6d8 32%,
+            #bd829f 55%,
+            #71364f 78%,
+            #381526 100%
+        );
+
+    border: 1px solid rgba(255, 226, 239, 0.8);
+
+    box-shadow:
+        inset -9px -12px 20px rgba(67, 16, 39, 0.42),
+        inset 7px 8px 17px rgba(255, 255, 255, 0.75),
+        0 8px 22px rgba(13, 3, 9, 0.28),
+        0 0 24px rgba(220, 155, 185, 0.22);
+
+    animation: rosePearlFloat 5s ease-in-out infinite;
+    transition:
+        transform 550ms ease,
+        box-shadow 550ms ease,
+        filter 550ms ease;
+}
+
+/* Pearl Color Variations */
+
+.demo-four .rose-contact-orb--phone {
+    animation-delay: -1.4s;
+    background:
+        radial-gradient(
+            circle at 30% 22%,
+            #ffffff 0%,
+            #fcecf5 15%,
+            #e7bfd2 35%,
+            #bd7898 60%,
+            #653149 100%
+        );
+}
+
+.demo-four .rose-contact-orb--location {
+    animation-delay: -2.7s;
+    background:
+        radial-gradient(
+            circle at 30% 22%,
+            #ffffff 0%,
+            #fff5f8 13%,
+            #efd2dd 34%,
+            #c58ba5 60%,
+            #704057 100%
+        );
+}
+
+/* Pearl Light Reflection */
+
+.demo-four .rose-contact-orb__shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 28% 19%,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.42) 13%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.12) 48%,
+            transparent 62%
+        );
+
+    z-index: -1;
+}
+
+/* Orb Icons */
+
+.demo-four .rose-contact-orb > i {
+    position: relative;
+    z-index: 2;
+    color: #783C58;
+    font-size: 29px;
+    text-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.8),
+        0 0 12px rgba(255, 255, 255, 0.45);
+    transition: transform 450ms ease;
+}
+
+.demo-four .rose-pearl-contact:hover .rose-contact-orb {
+    transform: scale(1.09);
+    filter: brightness(1.12);
+
+    box-shadow:
+        inset -9px -12px 20px rgba(67, 16, 39, 0.3),
+        inset 7px 8px 17px rgba(255, 255, 255, 0.85),
+        0 12px 28px rgba(13, 3, 9, 0.3),
+        0 0 35px rgba(232, 174, 199, 0.55);
+}
+
+.demo-four .rose-pearl-contact:hover .rose-contact-orb > i {
+    transform: scale(1.13);
+}
+
+/* Contact Information */
+
+.demo-four .rose-pearl-contact .rose-contact-card__label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--rose-muted);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.demo-four .rose-pearl-contact .rose-contact-card__value {
+    display: block;
+    color: var(--rose-text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Contact Actions */
+
+.demo-four .rose-pearl-contact .rose-copy-btn,
+.demo-four .rose-pearl-contact .rose-map-link {
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px 11px;
+    border: 1px solid var(--rose-border);
+    border-radius: 30px;
+    color: var(--rose-text-soft);
+    background: transparent;
+    font-size: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--rose-transition);
+}
+
+.demo-four .rose-pearl-contact .rose-copy-btn:hover,
+.demo-four .rose-pearl-contact .rose-map-link:hover {
+    color: var(--rose-text);
+    border-color: var(--rose-gold);
+    background: var(--rose-glass-hover);
+}
+
+.demo-four .rose-pearl-contact .rose-copy-btn i,
+.demo-four .rose-pearl-contact .rose-map-link i {
+    font-size: 11px;
+}
+
+.demo-four .rose-pearl-contact .copy-feedback {
+    min-height: 14px;
+    margin-top: 4px;
+    color: var(--rose-accent);
+    font-size: 10px;
+}
+
+/* Floating Animation */
+
+@keyframes rosePearlFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* Light Theme */
+
+html[data-theme="light"] .demo-four .rose-contact-orb {
+    background:
+        radial-gradient(
+            circle at 30% 22%,
+            #ffffff 0%,
+            #fff9fc 17%,
+            #f5dce7 38%,
+            #dfb2c7 65%,
+            #b77b98 100%
+        );
+
+    border-color: rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+        inset -8px -10px 18px rgba(151, 84, 115, 0.16),
+        inset 7px 8px 16px rgba(255, 255, 255, 0.95),
+        0 8px 22px rgba(147, 83, 113, 0.12),
+        0 0 24px rgba(207, 145, 172, 0.2);
+}
+
+html[data-theme="light"] .demo-four .rose-contact-orb > i {
+    color: #81425E;
+}
+
+html[data-theme="light"] .demo-four .rose-pearl-contact:hover .rose-contact-orb {
+    box-shadow:
+        inset -8px -10px 18px rgba(151, 84, 115, 0.12),
+        inset 7px 8px 16px rgba(255, 255, 255, 1),
+        0 12px 26px rgba(147, 83, 113, 0.16),
+        0 0 32px rgba(207, 145, 172, 0.4);
+}
+
+
+/* =========================================================
+   PEARL MAGIC - RANDOM GLITTER SPARKLES
+========================================================= */
+
+.demo-four .rose-contact-orb::before,
+.demo-four .rose-contact-orb::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 4px 2px rgba(255, 255, 255, 0.9),
+        0 0 10px 4px rgba(255, 224, 239, 0.7),
+        0 0 19px 6px rgba(230, 166, 193, 0.35);
+
+    animation: pearlRandomSparkle 4.8s ease-in-out infinite;
+}
+
+.demo-four .rose-contact-orb::before {
+    top: 25%;
+    left: 25%;
+    animation-delay: -1.2s;
+}
+
+.demo-four .rose-contact-orb::after {
+    top: 65%;
+    right: 23%;
+    width: 3px;
+    height: 3px;
+    animation-delay: -3.4s;
+}
+
+.demo-four .rose-contact-orb--phone::before {
+    animation-delay: -2.6s;
+}
+
+.demo-four .rose-contact-orb--phone::after {
+    animation-delay: -0.7s;
+}
+
+.demo-four .rose-contact-orb--location::before {
+    animation-delay: -3.8s;
+}
+
+.demo-four .rose-contact-orb--location::after {
+    animation-delay: -1.9s;
+}
+
+@keyframes pearlRandomSparkle {
+    0%, 65%, 100% {
+        opacity: 0;
+        transform: scale(0.25);
+        filter: brightness(1);
+    }
+
+    70% {
+        opacity: 0.95;
+        transform: scale(1.4);
+        filter: brightness(1.8);
+    }
+
+    73% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+
+    77% {
+        opacity: 1;
+        transform: scale(1.2);
+        filter: brightness(2);
+    }
+
+    83% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+/* Light Theme Sparkles */
+
+html[data-theme="light"] .demo-four .rose-contact-orb::before,
+html[data-theme="light"] .demo-four .rose-contact-orb::after {
+    box-shadow:
+        0 0 4px 2px rgba(255, 255, 255, 1),
+        0 0 10px 4px rgba(255, 220, 235, 0.9),
+        0 0 18px 5px rgba(190, 112, 147, 0.4);
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-four .rose-contact-orb::before,
+    .demo-four .rose-contact-orb::after {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .demo-four .rose-contact-grid--pearls {
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .demo-four .rose-contact-orb {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 15px;
+    }
+
+    .demo-four .rose-contact-orb > i {
+        font-size: 24px;
+    }
+
+    .demo-four .rose-pearl-contact {
+        padding: 10px 4px 6px;
+    }
+
+    .demo-four .rose-pearl-contact .rose-contact-card__value {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .demo-four .rose-contact-grid--pearls {
+        gap: 4px;
+    }
+
+    .demo-four .rose-contact-orb {
+        width: 76px;
+        height: 76px;
+    }
+
+    .demo-four .rose-contact-orb > i {
+        font-size: 21px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-four .rose-contact-orb {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .demo-four .rose-pearl-contact,
+    .demo-four .rose-contact-orb > i {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   13. NEWSLETTER - PEARL LETTER
+========================================================= */
+
+.demo-four .rose-newsletter-section {
+    padding-top: 30px;
+    padding-bottom: 42px;
+}
+
+.demo-four .rose-newsletter {
+    position: relative;
+    width: min(620px, 100%);
+    margin-inline: auto;
+    padding: 12px 20px 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    overflow: visible;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.demo-four .rose-newsletter::before {
+    display: none;
+}
+
+/* Envelope Scene */
+
+.demo-four .rose-letter-visual {
+    position: relative;
+    width: 190px;
+    height: 145px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.demo-four .rose-letter-glow {
+    position: absolute;
+    width: 145px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(221, 157, 185, 0.2);
+    filter: blur(30px);
+    z-index: -1;
+    animation: roseLetterGlow 4s ease-in-out infinite;
+}
+
+/* Envelope Body */
+
+.demo-four .rose-letter-envelope {
+    position: relative;
+    width: 116px;
+    height: 82px;
+    margin-top: 17px;
+    border: 1px solid rgba(255, 236, 245, 0.8);
+    border-radius: 8px;
+
+    background: linear-gradient(
+        145deg,
+        #f9e5ed,
+        #dba9c0 55%,
+        #a95f7e
+    );
+
+    box-shadow:
+        0 12px 28px rgba(35, 8, 22, 0.25),
+        inset 0 2px 8px rgba(255, 255, 255, 0.8);
+
+    animation: roseEnvelopeFloat 5s ease-in-out infinite;
+}
+
+/* Envelope Back Flap */
+
+.demo-four .rose-letter-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        #fff8fb,
+        #d9a2ba
+    );
+
+    clip-path: polygon(0 0, 100% 0, 50% 66%);
+}
+
+/* Letter Paper */
+
+.demo-four .rose-letter-paper {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    top: -20px;
+    height: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 7px;
+    border: 1px solid rgba(190, 126, 151, 0.25);
+    border-radius: 5px 5px 2px 2px;
+
+    background: linear-gradient(
+        145deg,
+        #fffdfd,
+        #f8eaf0
+    );
+
+    box-shadow: 0 3px 9px rgba(60, 15, 37, 0.12);
+
+    animation: roseLetterRise 5s ease-in-out infinite;
+}
+
+.demo-four .rose-letter-paper span {
+    display: block;
+    width: 48%;
+    height: 2px;
+    border-radius: 5px;
+    background: rgba(170, 108, 137, 0.3);
+}
+
+.demo-four .rose-letter-paper span:nth-child(2) {
+    width: 65%;
+}
+
+.demo-four .rose-letter-paper span:nth-child(3) {
+    width: 38%;
+}
+
+/* Envelope Front */
+
+.demo-four .rose-letter-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 0 0 7px 7px;
+
+    background: linear-gradient(
+        145deg,
+        #f4d5e2,
+        #d69ab4 65%,
+        #b87393
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* Pearl Wax Seal */
+
+.demo-four .rose-letter-seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 48%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+
+    color: #8a4764;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffffff 0%,
+        #f8e4ed 35%,
+        #d9a1b9 72%,
+        #b66f8e 100%
+    );
+
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.9),
+        0 3px 9px rgba(80, 22, 48, 0.25),
+        0 0 13px rgba(255, 222, 237, 0.5);
+}
+
+.demo-four .rose-letter-seal i {
+    font-size: 15px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Decorative Sparkles */
+
+.demo-four .rose-letter-spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 5px 2px rgba(255, 255, 255, 0.8),
+        0 0 12px 4px rgba(225, 166, 191, 0.5);
+
+    animation: roseLetterSparkle 3.8s ease-in-out infinite;
+}
+
+.demo-four .rose-letter-spark--one {
+    top: 28px;
+    left: 28px;
+    animation-delay: -1s;
+}
+
+.demo-four .rose-letter-spark--two {
+    top: 68px;
+    right: 20px;
+    width: 3px;
+    height: 3px;
+    animation-delay: -2.4s;
+}
+
+.demo-four .rose-letter-spark--three {
+    bottom: 15px;
+    left: 48px;
+    width: 3px;
+    height: 3px;
+    animation-delay: -3.1s;
+}
+
+/* Newsletter Text */
+
+.demo-four .rose-newsletter .rose-section__heading {
+    margin-bottom: 9px;
+}
+
+.demo-four .rose-newsletter .rose-section__description {
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+/* Newsletter Form */
+
+.demo-four .rose-newsletter__form {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(470px, 100%);
+    margin: 22px auto 0;
+    padding: 5px;
+    border: 1px solid var(--rose-border);
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    box-shadow:
+        0 5px 20px rgba(20, 5, 13, 0.08),
+        inset 0 1px 4px rgba(255, 255, 255, 0.05);
+
+    transition: var(--rose-transition);
+}
+
+.demo-four .rose-newsletter__form:focus-within {
+    border-color: var(--rose-gold);
+    box-shadow:
+        0 0 0 3px rgba(220, 151, 181, 0.1),
+        0 8px 25px rgba(20, 5, 13, 0.1);
+}
+
+.demo-four .rose-newsletter__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 50px;
+    outline: none;
+
+    color: var(--rose-text);
+    background: transparent;
+
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.demo-four .rose-newsletter__input::placeholder {
+    color: var(--rose-muted);
+    opacity: 0.85;
+}
+
+.demo-four .rose-newsletter__input:focus {
+    border: 0;
+    box-shadow: none;
+}
+
+html[dir="rtl"] .demo-four .rose-newsletter__input {
+    text-align: right;
+}
+
+html[dir="ltr"] .demo-four .rose-newsletter__input {
+    text-align: left;
+}
+
+/* Subscribe Button */
+
+.demo-four .rose-newsletter__form .rose-button {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 7px 19px;
+    white-space: nowrap;
+}
+
+/* Form Feedback */
+
+.demo-four .rose-form-message {
+    position: relative;
+    z-index: 5;
+    min-height: 20px;
+    margin-top: 12px;
+    color: var(--rose-text-soft);
+    font-size: 12px;
+}
+
+/* Animations */
+
+@keyframes roseEnvelopeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(1deg);
+    }
+}
+
+@keyframes roseLetterRise {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes roseLetterGlow {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes roseLetterSparkle {
+    0%, 65%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    85% {
+        opacity: 0.2;
+        transform: scale(0.6);
+    }
+}
+
+/* Light Theme */
+
+html[data-theme="light"] .demo-four .rose-letter-glow {
+    background: rgba(218, 153, 181, 0.3);
+}
+
+html[data-theme="light"] .demo-four .rose-letter-envelope {
+    box-shadow:
+        0 12px 25px rgba(151, 83, 115, 0.15),
+        inset 0 2px 8px rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="light"] .demo-four .rose-newsletter__form {
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow:
+        0 5px 18px rgba(151, 83, 115, 0.08),
+        inset 0 1px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .demo-four .rose-newsletter-section {
+        padding-top: 24px;
+        padding-bottom: 32px;
+    }
+
+    .demo-four .rose-newsletter {
+        padding-inline: 10px;
+    }
+
+    .demo-four .rose-letter-visual {
+        transform: scale(0.9);
+        margin-bottom: 8px;
+    }
+
+    .demo-four .rose-newsletter__form {
+        gap: 5px;
+        padding: 4px;
+    }
+
+    .demo-four .rose-newsletter__input {
+        padding-inline: 11px;
+        font-size: 11px;
+    }
+
+    .demo-four .rose-newsletter__form .rose-button {
+        padding-inline: 14px;
+        font-size: 10px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-four .rose-letter-envelope,
+    .demo-four .rose-letter-paper,
+    .demo-four .rose-letter-glow,
+    .demo-four .rose-letter-spark {
+        animation: none !important;
+    }
+
+    .demo-four .rose-newsletter__form {
+        transition: none !important;
+    }
+}
+
+
+
+
+/* =========================================================
+   14. FOOTER - PEARL SIGNATURE
+========================================================= */
+
+.demo-four .rose-footer {
+    position: relative;
+    z-index: 2;
+    padding: 22px 0 19px;
+    border-top: 1px solid rgba(220, 173, 192, 0.13);
+    background: transparent;
+}
+
+.demo-four .rose-footer__inner {
+    position: relative;
+    width: min(1000px, calc(100% - 48px));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+/* FREZIVA Signature */
+
+.demo-four .rose-footer__logo {
+    display: inline-block;
+    color: var(--rose-text);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-decoration: none;
+    text-shadow: 0 0 16px rgba(225, 169, 193, 0.18);
+    transition: var(--rose-transition);
+}
+
+.demo-four .rose-footer__logo:hover {
+    color: var(--rose-gold);
+    letter-spacing: 6px;
+}
+
+/* Tiny Pearl */
+
+.demo-four .rose-footer__pearl {
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffffff 0%,
+        #fff2f7 25%,
+        #e8bfd1 62%,
+        #a86d88 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(231, 177, 199, 0.4);
+
+    animation: footerPearlGlow 3.5s ease-in-out infinite;
+}
+
+/* Decorative Divider */
+
+.demo-four .rose-footer__divider {
+    position: relative;
+    width: min(210px, 45%);
+    height: 1px;
+    margin: 3px 0 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(202, 151, 174, 0.55),
+        transparent
+    );
+}
+
+.demo-four .rose-footer__divider span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+
+    background: #f6dce8;
+
+    box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(221, 157, 185, 0.7);
+}
+
+/* Copyright */
+
+.demo-four .rose-footer__copyright {
+    margin: 0;
+    color: var(--rose-muted);
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 0.2px;
+}
+
+/* Back To Top */
+
+.demo-four .rose-footer__top {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+
+    border: 1px solid var(--rose-border);
+    border-radius: 50%;
+
+    color: var(--rose-text-soft);
+    background: transparent;
+
+    text-decoration: none;
+    font-size: 13px;
+
+    transition:
+        color 350ms ease,
+        border-color 350ms ease,
+        box-shadow 350ms ease,
+        transform 350ms ease;
+}
+
+.demo-four .rose-footer__top:hover {
+    color: var(--rose-text);
+    border-color: var(--rose-gold);
+    box-shadow: 0 0 15px rgba(225, 169, 193, 0.25);
+    transform: translateY(calc(-50% - 3px));
+}
+
+/* Light Theme */
+
+html[data-theme="light"] .demo-four .rose-footer {
+    border-top-color: rgba(170, 111, 139, 0.2);
+}
+
+html[data-theme="light"] .demo-four .rose-footer__logo {
+    text-shadow: 0 0 12px rgba(190, 126, 151, 0.16);
+}
+
+html[data-theme="light"] .demo-four .rose-footer__pearl {
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        0 0 12px rgba(190, 126, 151, 0.35);
+}
+
+html[data-theme="light"] .demo-four .rose-footer__divider {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(170, 111, 139, 0.55),
+        transparent
+    );
+}
+
+html[data-theme="light"] .demo-four .rose-footer__divider span {
+    background: #d79bb5;
+    box-shadow: 0 0 9px rgba(190, 126, 151, 0.5);
+}
+
+/* Pearl Animation */
+
+@keyframes footerPearlGlow {
+    0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+        box-shadow:
+            inset 0 1px 3px rgba(255, 255, 255, 0.9),
+            0 0 8px rgba(231, 177, 199, 0.3);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(1.2);
+        box-shadow:
+            inset 0 1px 4px rgba(255, 255, 255, 1),
+            0 0 15px rgba(231, 177, 199, 0.65);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .demo-four .rose-footer {
+        padding: 20px 0 17px;
+    }
+
+    .demo-four .rose-footer__inner {
+        width: calc(100% - 36px);
+        padding-inline: 32px;
+    }
+
+    .demo-four .rose-footer__logo {
+        font-size: 19px;
+    }
+
+    .demo-four .rose-footer__top {
+        right: -24px;
+        width: 31px;
+        height: 31px;
+        font-size: 12px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-four .rose-footer__pearl {
+        animation: none !important;
+    }
+
+    .demo-four .rose-footer__logo,
+    .demo-four .rose-footer__top {
+        transition: none !important;
+    }
+}
+
+
+/* 15. SCROLL REVEAL
+========================================================= */
+
+.demo-four .rose-reveal-ready {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-four .rose-reveal-ready.rose-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 16. ANIMATIONS
+========================================================= */
+
+@keyframes roseHeroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes roseTitleShimmer {
+    0%, 100% {
+        background-position: 100% center;
+    }
+    50% {
+        background-position: 0% center;
+    }
+}
+
+@keyframes roseGlitterDrift {
+    from {
+        background-position: 0 0, 34px 52px, 18px 27px, 81px 19px;
+    }
+    to {
+        background-position: 83px 91px, 161px 191px, 79px 100px, 254px 176px;
+    }
+}
+
+@keyframes roseParticleFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -12px, 0);
+    }
+}
+
+@keyframes roseParticleTwinkle {
+    from {
+        opacity: 0.25;
+        transform: scale(0.99);
+    }
+    to {
+        opacity: 0.75;
+        transform: scale(1.01);
+    }
+}
+
+@keyframes rosePearlFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translate3d(5px, -16px, 0);
+        opacity: 0.85;
+    }
+}
+
+@keyframes roseSparkleFlash {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+    35% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    65% {
+        opacity: 0.85;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+}
+
+
+/* 17. TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+    .rose-hero {
+        min-height: min(620px, calc(100svh - 70px));
+        padding: 55px 22px 65px;
+    }
+
+    .rose-hero__title {
+        font-size: clamp(39px, 8vw, 59px);
+    }
+
+    .rose-hero__description {
+        max-width: 450px;
+        font-size: 13px;
+    }
+
+    .rose-section {
+        padding: 36px 0;
+    }
+
+    .rose-countdown {
+        gap: 11px;
+    }
+
+    .rose-countdown__item {
+        min-height: 95px;
+    }
+
+    .rose-contact-grid {
+        gap: 10px;
+    }
+}
+
+
+/* 18. MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+    .rose-header__inner,
+    .rose-section,
+    .rose-footer__inner {
+        width: calc(100% - 34px);
+    }
+
+    .rose-header {
+        padding: 12px 0 7px;
+    }
+
+    .rose-header__inner {
+        min-height: 44px;
+    }
+
+    .rose-logo {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .rose-language-toggle {
+        width: 43px;
+        height: 35px;
+        font-size: 10px;
+    }
+
+    .rose-theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .rose-hero {
+        min-height: min(590px, calc(100svh - 60px));
+        padding: 50px 17px 60px;
+    }
+
+    .rose-hero__eyebrow {
+        margin-bottom: 22px;
+        font-size: 9px;
+        letter-spacing: 2.8px;
+    }
+
+    .rose-hero__eyebrow::before,
+    .rose-hero__eyebrow::after {
+        width: 19px;
+    }
+
+    .rose-hero__eyebrow::before {
+        right: calc(100% + 9px);
+    }
+
+    .rose-hero__eyebrow::after {
+        left: calc(100% + 9px);
+    }
+
+    .rose-hero__title {
+        gap: 7px;
+        margin-bottom: 20px;
+        font-size: clamp(36px, 9.5vw, 49px);
+        line-height: 1.22;
+        letter-spacing: -0.7px;
+    }
+
+    html[lang="fa"] .rose-hero__title {
+        font-size: clamp(35px, 9vw, 46px);
+        line-height: 1.5;
+    }
+
+    .rose-hero__description {
+        max-width: 330px;
+        margin-bottom: 26px;
+        font-size: 12px;
+        line-height: 2.1;
+    }
+
+    .rose-button {
+        min-width: 148px;
+        min-height: 46px;
+        padding: 11px 23px;
+        font-size: 10px;
+    }
+
+    .rose-section {
+        padding: 30px 0;
+    }
+
+    .rose-section__heading {
+        font-size: 27px;
+    }
+
+    .rose-section__description {
+        font-size: 12px;
+    }
+
+    .rose-countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rose-countdown__item {
+        min-height: 88px;
+    }
+
+    .rose-countdown__number {
+        font-size: 29px;
+    }
+
+    .rose-countdown__label {
+        font-size: 9px;
+    }
+
+    .rose-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .rose-contact-card {
+        min-height: 165px;
+        padding: 15px;
+    }
+
+    .rose-newsletter {
+        padding: 22px 15px;
+    }
+
+    .rose-newsletter__form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rose-newsletter__input,
+    .rose-newsletter__form .rose-button {
+        width: 100%;
+    }
+
+    .rose-footer__inner {
+        grid-template-columns: 1fr auto;
+    }
+
+    .rose-footer__copyright {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+
+/* 19. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+    .rose-hero__title {
+        font-size: 34px;
+    }
+
+    html[lang="fa"] .rose-hero__title {
+        font-size: 33px;
+    }
+
+    .rose-hero__eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .rose-countdown__item {
+        min-height: 82px;
+    }
+}
+
+
+/* 20. RTL / LTR
+========================================================= */
+
+html[dir="rtl"] .rose-newsletter__input {
+    text-align: right;
+}
+
+html[dir="ltr"] .rose-newsletter__input {
+    text-align: left;
+}
+
+html[dir="ltr"] .rose-hero__title {
+    letter-spacing: -1.5px;
+}
+
+html[dir="rtl"] .rose-hero__title {
+    letter-spacing: 0;
+}
+
+
+/* 21. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-four *,
+    .demo-four *::before,
+    .demo-four *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* =========================================
+   FREZIVA DEMO 04
+   LIGHT THEME - VISIBLE GLITTER SHIMMER
+========================================= */
+
+/* Keep glitter movement and add visible light pulses */
+html[data-theme="light"] .demo-four::after {
+    animation:
+        roseLightGlitterDrift 38s linear infinite,
+        roseLightGlitterShine 2.4s ease-in-out infinite;
+}
+
+/* Animate all five glitter layers */
+@keyframes roseLightGlitterDrift {
+    from {
+        background-position:
+            0 0,
+            34px 52px,
+            18px 27px,
+            81px 19px,
+            45px 67px;
+    }
+
+    to {
+        background-position:
+            83px 91px,
+            161px 191px,
+            79px 100px,
+            254px 176px,
+            154px 188px;
+    }
+}
+
+/* Create a stronger rose-gold sparkle pulse */
+@keyframes roseLightGlitterShine {
+    0%, 100% {
+        opacity: 0.75;
+        filter: brightness(1) saturate(1)
+            drop-shadow(0 0 1px rgba(190, 105, 139, 0.2));
+    }
+
+    25% {
+        opacity: 1;
+        filter: brightness(1.8) saturate(1.5)
+            drop-shadow(0 0 8px rgba(205, 110, 150, 0.9));
+    }
+
+    50% {
+        opacity: 0.85;
+        filter: brightness(1.15) saturate(1.2)
+            drop-shadow(0 0 3px rgba(217, 164, 144, 0.5));
+    }
+
+    75% {
+        opacity: 1;
+        filter: brightness(1.6) saturate(1.4)
+            drop-shadow(0 0 10px rgba(220, 150, 170, 0.85));
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="light"] .demo-four::after {
+        animation: none !important;
+    }
+}
+
+
+
+/* =========================================================
+   15. ROSE PEARL LOADER
+========================================================= */
+
+.demo-four .rose-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(119, 43, 76, 0.28),
+            transparent 48%
+        ),
+        #170711;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 850ms ease,
+        visibility 850ms ease;
+}
+
+.demo-four .rose-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.demo-four .rose-loader__scene {
+    position: relative;
+    width: 170px;
+    height: 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Central Glow */
+
+.demo-four .rose-loader__glow {
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+
+    background: rgba(226, 159, 189, 0.16);
+    filter: blur(27px);
+
+    animation: roseLoaderGlow 3s ease-in-out infinite;
+}
+
+/* Pearl */
+
+.demo-four .rose-loader__pearl {
+    position: relative;
+    z-index: 3;
+
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 24%,
+        #ffffff 0%,
+        #fff5f9 19%,
+        #f2d5e2 43%,
+        #d69db8 72%,
+        #936078 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        inset -7px -9px 15px rgba(112, 46, 77, 0.25),
+        inset 5px 5px 12px rgba(255, 255, 255, 0.85),
+        0 0 18px rgba(246, 195, 218, 0.6),
+        0 0 48px rgba(221, 142, 177, 0.28);
+
+    animation: roseLoaderFloat 3s ease-in-out infinite;
+}
+
+.demo-four .rose-loader__pearl-shine {
+    position: absolute;
+    top: 12px;
+    left: 13px;
+
+    width: 13px;
+    height: 7px;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.95);
+    filter: blur(2px);
+    transform: rotate(-35deg);
+}
+
+/* Rotating Orbits */
+
+.demo-four .rose-loader__orbit {
+    position: absolute;
+    inset: 15px;
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.demo-four .rose-loader__orbit--one {
+    border-top-color: rgba(246, 203, 222, 0.9);
+    border-bottom-color: rgba(198, 139, 166, 0.35);
+    transform: rotate(-35deg);
+    animation: roseLoaderOrbitOne 5s linear infinite;
+}
+
+.demo-four .rose-loader__orbit--two {
+    inset: 3px 27px;
+
+    border-left-color: rgba(239, 193, 212, 0.75);
+    border-right-color: rgba(178, 111, 144, 0.25);
+
+    transform: rotate(45deg);
+    animation: roseLoaderOrbitTwo 7s linear infinite;
+}
+
+.demo-four .rose-loader__orbit--three {
+    inset: 29px 5px;
+
+    border-top-color: rgba(255, 235, 244, 0.55);
+    border-bottom-color: rgba(211, 151, 177, 0.3);
+
+    animation: roseLoaderOrbitThree 6s linear infinite;
+}
+
+/* Sparkles */
+
+.demo-four .rose-loader__spark {
+    position: absolute;
+    z-index: 4;
+
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+
+    background: #fff;
+    box-shadow:
+        0 0 7px 2px rgba(255, 255, 255, 0.8),
+        0 0 14px rgba(242, 190, 214, 0.8);
+
+    animation: roseLoaderSparkle 2.8s ease-in-out infinite;
+}
+
+.demo-four .rose-loader__spark--one {
+    top: 22px;
+    right: 30px;
+}
+
+.demo-four .rose-loader__spark--two {
+    bottom: 29px;
+    left: 24px;
+    animation-delay: -1s;
+}
+
+.demo-four .rose-loader__spark--three {
+    top: 77px;
+    right: 5px;
+    animation-delay: -1.8s;
+}
+
+/* Branding */
+
+.demo-four .rose-loader__branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-four .rose-loader__logo {
+    color: #f8e5ee;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 7px;
+
+    text-shadow: 0 0 16px rgba(236, 179, 203, 0.35);
+}
+
+.demo-four .rose-loader__caption {
+    color: rgba(245, 218, 230, 0.7);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* Progress */
+
+.demo-four .rose-loader__progress {
+    width: 105px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 5px;
+
+    background: rgba(225, 177, 198, 0.18);
+}
+
+.demo-four .rose-loader__progress span {
+    display: block;
+    width: 40%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f6dce8,
+        #c78ba8,
+        transparent
+    );
+
+    animation: roseLoaderProgress 1.8s ease-in-out infinite;
+}
+
+/* Light Theme */
+
+html[data-theme="light"] .demo-four .rose-loader {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 218, 232, 0.8),
+            transparent 55%
+        ),
+        #fff5f8;
+}
+
+html[data-theme="light"] .demo-four .rose-loader__logo {
+    color: #71334F;
+    text-shadow: 0 0 15px rgba(190, 126, 151, 0.25);
+}
+
+html[data-theme="light"] .demo-four .rose-loader__caption {
+    color: rgba(113, 51, 79, 0.72);
+}
+
+html[data-theme="light"] .demo-four .rose-loader__progress {
+    background: rgba(170, 111, 139, 0.18);
+}
+
+/* Animations */
+
+@keyframes roseLoaderFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-7px) scale(1.04);
+    }
+}
+
+@keyframes roseLoaderGlow {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes roseLoaderOrbitOne {
+    to { transform: rotate(325deg); }
+}
+
+@keyframes roseLoaderOrbitTwo {
+    to { transform: rotate(405deg); }
+}
+
+@keyframes roseLoaderOrbitThree {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes roseLoaderSparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes roseLoaderProgress {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(280%);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .demo-four .rose-loader__scene {
+        transform: scale(0.88);
+    }
+
+    .demo-four .rose-loader__caption {
+        max-width: 270px;
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-four .rose-loader__pearl,
+    .demo-four .rose-loader__glow,
+    .demo-four .rose-loader__orbit,
+    .demo-four .rose-loader__spark,
+    .demo-four .rose-loader__progress span {
+        animation: none !important;
+    }
+
+    .demo-four .rose-loader {
+        transition: none;
+    }
+}

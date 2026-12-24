@@ -1,0 +1,601 @@
+
+/* =========================================
+   FREZIVA - MODERN CREATIVE
+   Premium Coming Soon Template
+========================================= */
+/* Vazirmatn Font */
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Inter Variable Font - Normal */
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter/InterVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Inter Variable Font - Italic */
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter/InterVariable-Italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* =========================================
+   FREZIVA - Persian Font Families
+========================================= */
+
+/* Estedad */
+@font-face {
+    font-family: 'Estedad';
+    src: url('../fonts/estedad/Estedad-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Estedad';
+    src: url('../fonts/estedad/Estedad-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Estedad';
+    src: url('../fonts/estedad/Estedad-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Estedad';
+    src: url('../fonts/estedad/Estedad-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Estedad';
+    src: url('../fonts/estedad/Estedad-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Shabnam */
+@font-face {
+    font-family: 'Shabnam';
+    src: url('../fonts/shabnam/Shabnam.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Shabnam';
+    src: url('../fonts/shabnam/Shabnam-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Shabnam';
+    src: url('../fonts/shabnam/Shabnam-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Sahel */
+@font-face {
+    font-family: 'Sahel';
+    src: url('../fonts/sahel/Sahel.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sahel';
+    src: url('../fonts/sahel/Sahel-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sahel';
+    src: url('../fonts/sahel/Sahel-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Lalezar */
+@font-face {
+    font-family: 'Lalezar';
+    src: url('../fonts/Lalezar/Lalezar-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Gandom */
+@font-face {
+    font-family: 'Gandom';
+    src: url('../fonts/Gandom/Gandom-FD.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Parastoo */
+@font-face {
+    font-family: 'Parastoo';
+    src: url('../fonts/Parastoo/Parastoo-FD.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Parastoo';
+    src: url('../fonts/Parastoo/Parastoo-Bold-FD.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Tanha */
+@font-face {
+    font-family: 'Tanha';
+    src: url('../fonts/Tanha/Tanha-FD.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================================
+   FREZIVA - English Font Families
+========================================= */
+
+/* Cormorant Garamond */
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/Cormorant Garamond/CormorantGaramond-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/Cormorant Garamond/CormorantGaramond-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/Cormorant Garamond/CormorantGaramond-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/Cormorant Garamond/CormorantGaramond-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* DM Serif Display */
+@font-face {
+    font-family: 'DM Serif Display';
+    src: url('../fonts/DM Serif Display/DMSerifDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Josefin Sans */
+@font-face {
+    font-family: 'Josefin Sans';
+    src: url('../fonts/Josefin Sans/JosefinSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Josefin Sans';
+    src: url('../fonts/Josefin Sans/JosefinSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Josefin Sans';
+    src: url('../fonts/Josefin Sans/JosefinSans-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Josefin Sans';
+    src: url('../fonts/Josefin Sans/JosefinSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Montserrat */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat/Montserrat-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat/Montserrat-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat/Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Oswald */
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/Oswald/Oswald-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/Oswald/Oswald-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/Oswald/Oswald-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/Oswald/Oswald-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Playfair Display */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/Playfair Display/PlayfairDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/Playfair Display/PlayfairDisplay-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/Playfair Display/PlayfairDisplay-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/Playfair Display/PlayfairDisplay-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Poppins */
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins/Poppins-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins/Poppins-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* GLOBAL VARIABLES */
+:root {
+    --transition: .35s ease;
+}
+
+/* Global Persian Font */
+
+html[lang="fa"],
+html[lang="fa"] body,
+html[lang="fa"] button,
+html[lang="fa"] input,
+html[lang="fa"] textarea,
+html[lang="fa"] select {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+/* Global English Font */
+
+html[lang="en"],
+html[lang="en"] body,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] textarea,
+html[lang="en"] select {
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+
+
+/* =====================================================
+   FREZIVA - Dynamic Typography System
+===================================================== */
+
+:root {
+    --typo-heading-family: 'Vazirmatn', sans-serif;
+    --typo-heading-weight: 800;
+    --typo-heading-size: 3.2rem;
+    --typo-heading-line-height: 1.35;
+    --typo-heading-letter-spacing: 0;
+
+    --typo-subtitle-family: 'Vazirmatn', sans-serif;
+    --typo-subtitle-weight: 600;
+    --typo-subtitle-size: 1.25rem;
+    --typo-subtitle-line-height: 1.7;
+    --typo-subtitle-letter-spacing: 0;
+
+    --typo-body-family: 'Vazirmatn', sans-serif;
+    --typo-body-weight: 400;
+    --typo-body-size: 1rem;
+    --typo-body-line-height: 1.9;
+    --typo-body-letter-spacing: 0;
+
+    --typo-countdown-family: 'Vazirmatn', sans-serif;
+    --typo-countdown-weight: 700;
+    --typo-countdown-size: 2.6rem;
+    --typo-countdown-line-height: 1.2;
+    --typo-countdown-letter-spacing: 0;
+
+    --typo-button-family: 'Vazirmatn', sans-serif;
+    --typo-button-weight: 600;
+    --typo-button-size: 0.95rem;
+    --typo-button-line-height: 1.5;
+    --typo-button-letter-spacing: 0;
+
+    --typo-navigation-family: 'Vazirmatn', sans-serif;
+    --typo-navigation-weight: 600;
+    --typo-navigation-size: 0.9rem;
+    --typo-navigation-line-height: 1.5;
+    --typo-navigation-letter-spacing: 0;
+
+    --typo-form-family: 'Vazirmatn', sans-serif;
+    --typo-form-weight: 400;
+    --typo-form-size: 0.95rem;
+    --typo-form-line-height: 1.6;
+    --typo-form-letter-spacing: 0;
+}
+
+/* Main headings */
+h1,
+h2,
+h3 {
+    font-family: var(--typo-heading-family);
+    font-weight: var(--typo-heading-weight);
+    font-size: var(--typo-heading-size);
+    line-height: var(--typo-heading-line-height);
+    letter-spacing: var(--typo-heading-letter-spacing);
+}
+
+/* Subtitles */
+.section-label,
+.hero-subtitle,
+.section-subtitle {
+    font-family: var(--typo-subtitle-family);
+    font-weight: var(--typo-subtitle-weight);
+    font-size: var(--typo-subtitle-size);
+    line-height: var(--typo-subtitle-line-height);
+    letter-spacing: var(--typo-subtitle-letter-spacing);
+}
+
+/* Body text */
+p,
+.hero-description {
+    font-family: var(--typo-body-family);
+    font-weight: var(--typo-body-weight);
+    font-size: var(--typo-body-size);
+    line-height: var(--typo-body-line-height);
+    letter-spacing: var(--typo-body-letter-spacing);
+}
+
+/* Countdown numbers */
+#days,
+#hours,
+#minutes,
+#seconds {
+    font-family: var(--typo-countdown-family);
+    font-weight: var(--typo-countdown-weight);
+    font-size: var(--typo-countdown-size);
+    line-height: var(--typo-countdown-line-height);
+    letter-spacing: var(--typo-countdown-letter-spacing);
+}
+
+/* Buttons */
+button,
+.btn,
+input[type="submit"] {
+    font-family: var(--typo-button-family);
+    font-weight: var(--typo-button-weight);
+    font-size: var(--typo-button-size);
+    line-height: var(--typo-button-line-height);
+    letter-spacing: var(--typo-button-letter-spacing);
+}
+
+/* Navigation */
+header nav a,
+.navbar-nav .nav-link {
+    font-family: var(--typo-navigation-family);
+    font-weight: var(--typo-navigation-weight);
+    font-size: var(--typo-navigation-size);
+    line-height: var(--typo-navigation-line-height);
+    letter-spacing: var(--typo-navigation-letter-spacing);
+}
+
+/* Forms */
+input,
+textarea,
+select {
+    font-family: var(--typo-form-family);
+    font-weight: var(--typo-form-weight);
+    font-size: var(--typo-form-size);
+    line-height: var(--typo-form-line-height);
+    letter-spacing: var(--typo-form-letter-spacing);
+}
